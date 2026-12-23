@@ -1,4 +1,36 @@
 Use cWebResourceManager.pkg
 
 Object oWebResourceManager is a cWebResourceManager
+
+    Procedure End_Construct_Object
+        String sRoot sBlanco sNegro
+        Boolean bExisteBlanco bExisteNegro
+
+        Forward Send End_Construct_Object
+
+        Get UploadFolder of ghoWebApp True to sRoot
+
+        If (sRoot <> "") Begin
+            If (Right(sRoot, 1) <> "\") Move (sRoot + "\") to sRoot
+
+            Move (sRoot + "blanco") to sBlanco
+            Move (sRoot + "negro") to sNegro
+
+            // Crear los directorios si no existen.
+            File_Exist sBlanco bExisteBlanco
+            If (not(bExisteBlanco)) Begin
+                Make_Directory sBlanco
+            End
+
+            File_Exist sNegro bExisteNegro
+            If (not(bExisteNegro)) Begin
+                Make_Directory sNegro
+            End
+
+            // Registrar los directorios autorizados.
+            Send RegisterUploadFolder sBlanco
+            Send RegisterUploadFolder sNegro
+        End
+    End_Procedure
+
 End_Object

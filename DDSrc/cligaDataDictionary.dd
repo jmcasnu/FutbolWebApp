@@ -16,6 +16,37 @@ Class cligaDataDictionary is a DataDictionary
         Set Foreign_Field_Option DD_INDEXFIELD DD_NOPUT to True
         Set Foreign_Field_Option DD_DEFAULT DD_DISPLAYONLY to True
 
+       // Proteccion de la clave primaria
+Set Protect_Key_State to True
+Set Key_Field_State Field liga.ID to True
+
+// Proteccion de campos tras el alta
+Set Field_Option Field liga.Nombre DD_COMMIT to True
+
+// Campos obligatorios
+Set Field_Option Field liga.Nombre DD_REQUIRED to True
+Set Field_Option Field liga.Pais DD_REQUIRED to True
+
+    // Proteccion de contadores
+Set Field_Option Field liga.Equipos DD_DISPLAYONLY to True
+Set Field_Option Field liga.EquiposMax DD_DISPLAYONLY to True
+
     End_Procedure
+
+// Valores iniciales
+Procedure Field_Defaults
+    Forward Send Field_Defaults
+
+    Set Field_Changed_Value Field liga.Equipos to 0
+    Set Field_Changed_Value Field liga.EquiposMax to 20
+End_Procedure
+
+// Inicializacion de nuevas ligas
+Procedure Creating
+    Forward Send Creating
+
+    Move 0 to liga.Equipos
+    Move 20 to liga.EquiposMax
+End_Procedure
 
 End_Class

@@ -1,7 +1,15 @@
 ﻿Use DataDict.pkg
+Use cli.pkg
+Use DDValtbl.pkg
 
 Open entrenador
 Open equipo
+
+Object oEntrenadorNacionalidadVT is a CodeValidationTable
+    Set Type_Value to "NACION"
+    Set Allow_Blank_State to True
+    Set Validate_State to True
+End_Object
 
 Class centrenadorDataDictionary is a DataDictionary
     
@@ -10,12 +18,37 @@ Class centrenadorDataDictionary is a DataDictionary
         Set Main_File to entrenador.File_Number
 
         Set Add_Server_File to equipo.File_Number
+        Set ParentNullAllowed equipo.File_Number to True
 
         Set Foreign_Field_Option DD_KEYFIELD DD_NOPUT to True
         Set Foreign_Field_Option DD_KEYFIELD DD_FINDREQ to True
         Set Foreign_Field_Option DD_INDEXFIELD DD_NOPUT to True
         Set Foreign_Field_Option DD_DEFAULT DD_DISPLAYONLY to True
 
+    // Proteccion de la clave primaria
+Set Protect_Key_State to True
+Set Key_Field_State Field entrenador.ID to True
+
+// Proteccion de campos tras el alta
+Set Field_Option Field entrenador.Nombre DD_COMMIT to True
+Set Field_Option Field entrenador.Apellido DD_COMMIT to True
+
+// Campos obligatorios
+Set Field_Option Field entrenador.Nombre DD_REQUIRED to True
+Set Field_Option Field entrenador.Apellido DD_REQUIRED to True
+
+// Validacion de nacionalidad
+Set Field_Value_Table Field entrenador.Nacionalidad to oEntrenadorNacionalidadVT
+
     End_Procedure
+
+    // Gestion de entrenadores sin equipo
+Procedure Attach_Main_File
+    Forward Send Attach_Main_File
+
+    If (Operation_Mode = Mode_Saving) Begin
+        Set_Attribute DF_FIELD_IS_NULL of entrenador.File_Number 5 to (entrenador.EquipoID = 0)
+    End
+End_Procedure
 
 End_Class

@@ -1,0 +1,299 @@
+﻿Use cWebView.pkg
+Use cWebList.pkg
+Use cWebColumn.pkg
+Use cWebHtmlBox.pkg
+Use cWebLabel.pkg
+Use cWebGroup.pkg
+Use cWebButton.pkg
+Use cWebDragDropHelper.pkg
+Use cligaDataDictionary.dd
+Use cequipoDataDictionary.dd
+Use cjugadorDataDictionary.dd
+Use cposicionDataDictionary.dd
+Use cjugadorposicionDataDictionary.dd
+
+Object oSelectJugadorPosicion is a cWebView
+    Set psCaption to "Editar posiciones"
+    Set peWebViewStyle to wvsDrilldown
+    Set peViewType to vtSelect
+    Set piColumnCount to 12
+    WebSetResponsive piColumnCount rmMobile to 4
+    Set pbShowCaption to False
+    Set piMaxWidth to 1100
+    Set psCSSClass to "FootballZoom FootballSelect FootballPositionManager"
+
+    // Estructura principal: posiciones asignadas
+    Object oliga_DD is a cligaDataDictionary
+    End_Object
+
+    Object oequipo_DD is a cequipoDataDictionary
+        Set DDO_Server to oliga_DD
+    End_Object
+
+    Object ojugador_DD is a cjugadorDataDictionary
+        Set DDO_Server to oequipo_DD
+    End_Object
+
+    Object oposicion_DD is a cposicionDataDictionary
+    End_Object
+
+    Object ojugadorposicion_DD is a cjugadorposicionDataDictionary
+        Set DDO_Server to ojugador_DD
+        Set DDO_Server to oposicion_DD
+        Set Constrain_File to jugador.File_Number
+    End_Object
+
+    Set Main_DD to ojugadorposicion_DD
+    Set Server to ojugadorposicion_DD
+
+    // Estructura independiente: catalogo completo
+    Object oposicionesTotales_DD is a cposicionDataDictionary
+    End_Object
+    Send AddDDOStructure oposicionesTotales_DD
+
+    Register_Procedure AnadirPosicion String sRowId
+    Register_Procedure QuitarPosicion String sRowId
+
+    Object oSelectHeader is a cWebHtmlBox
+        Set piColumnSpan to 12
+        WebSetResponsive piColumnSpan rmMobile to 4
+        Set pbShowLabel to False
+        Set psHtml to '<div class="football-view-header"><div><h1>Gestión de posiciones</h1></div><span class="football-icon icon-positions"></span></div>'
+    End_Object
+
+    Object oAyudaArrastre is a cWebLabel
+        Set psCaption to "Arrastra posiciones entre las listas para añadirlas o quitarlas, o utiliza los botones."
+        Set piColumnSpan to 12
+        WebSetResponsive piColumnSpan rmMobile to 4
+        Set pbShowLabel to False
+        Set peWordBreak to wbWrap
+        Set psTextColor to "#475569"
+        Set piMinHeight to 36
+        WebSetResponsive piMinHeight rmMobile to 56
+    End_Object
+
+    Object oGrupoTotales is a cWebGroup
+        Set psCaption to "Posiciones totales"
+        Set psCSSClass to "FootballZoomCard"
+        Set piColumnCount to 6
+        Set piColumnSpan to 6
+        WebSetResponsive piColumnCount rmMobile to 4
+        WebSetResponsive piColumnSpan rmMobile to 4
+
+        Object oListaTotales is a cWebList
+            Set psCSSClass to "FootballPositionList"
+            Set Server to oposicionesTotales_DD
+            Set pbDataAware to True
+            Set piSortColumn to 0
+            Set piColumnSpan to 6
+            WebSetResponsive piColumnSpan rmMobile to 4
+            Set peDbGridType to gtAllData
+            Set piHeight to 240
+            Set pbShowHeader to True
+            Set pbShowSelected to True
+            Set pbAllowDeleteRow to False
+            Set pbServerOnRowClick to False
+            Set psPlaceHolder to "No hay posiciones disponibles"
+
+            Object oNombrePosicionTotal is a cWebColumn
+                Entry_Item posicion.Nombre
+                Set psCaption to "Posición"
+                Set piWidth to 100
+            End_Object
+        End_Object
+
+        Object oAnadirBtn is a cWebButton
+            Set psCaption to "Añadir posición"
+            Set psCSSClass to "FootballZoomAction"
+            Set piColumnSpan to 6
+            WebSetResponsive piColumnSpan rmMobile to 4
+
+            Procedure OnClick
+                String sRowId
+                WebGet psCurrentRowID of oListaTotales to sRowId
+                Send AnadirPosicion of oSelectJugadorPosicion sRowId
+            End_Procedure
+        End_Object
+    End_Object
+
+    Object oGrupoAsignadas is a cWebGroup
+        Set psCaption to "Posiciones asignadas"
+        Set psCSSClass to "FootballZoomCard"
+        Set piColumnCount to 6
+        Set piColumnSpan to 6
+        Set piColumnIndex to 6
+        WebSetResponsive piColumnCount rmMobile to 4
+        WebSetResponsive piColumnSpan rmMobile to 4
+        WebSetResponsive piColumnIndex rmMobile to 0
+
+        Object oListaAsignadas is a cWebList
+            Set psCSSClass to "FootballPositionList"
+            Set Server to ojugadorposicion_DD
+            Set piColumnSpan to 6
+            WebSetResponsive piColumnSpan rmMobile to 4
+            Set peDbGridType to gtAllData
+            Set piHeight to 240
+            Set pbShowHeader to True
+            Set pbShowSelected to True
+            Set pbAllowDeleteRow to False
+            Set pbServerOnRowClick to False
+            Set psPlaceHolder to "Sin posiciones asignadas"
+
+            Object oNombrePosicionAsignada is a cWebColumn
+                Entry_Item posicion.Nombre
+                Set psCaption to "Posición"
+                Set piWidth to 100
+            End_Object
+        End_Object
+
+        Object oQuitarBtn is a cWebButton
+            Set psCaption to "Quitar posición"
+            Set psCSSClass to "FootballDismissButton"
+            Set piColumnSpan to 6
+            WebSetResponsive piColumnSpan rmMobile to 4
+
+            Procedure OnClick
+                String sRowId
+                WebGet psCurrentRowID of oListaAsignadas to sRowId
+                Send QuitarPosicion of oSelectJugadorPosicion sRowId
+            End_Procedure
+        End_Object
+    End_Object
+
+    Object oVolverBtn is a cWebButton
+        Set psCaption to "Volver"
+        Set psCSSClass to "FootballZoomAction"
+        Set piColumnSpan to 4
+        Set piColumnIndex to 8
+        WebSetResponsive piColumnIndex rmMobile to 0
+
+        Procedure OnClick
+            Send NavigateClose Self
+        End_Procedure
+    End_Object
+
+    // Arrastrar una posicion del catalogo a las asignadas
+    Object oDragAnadirPosicion is a cWebDragDropHelper
+        Send RegisterDragSource oListaTotales C_WebDragListRow
+        Send RegisterDropTarget oListaAsignadas C_WebDropOnControl
+
+        Procedure OnDrop Handle hoDragSource Handle hoDropTarget WebDropPosition eDropPosition
+            tWebListDragData tDragData
+
+            If (hoDragSource = oListaTotales and hoDropTarget = oListaAsignadas) Begin
+                Get DragData of hoDragSource to tDragData
+                Send AnadirPosicion of oSelectJugadorPosicion tDragData.data.sRowId
+            End
+        End_Procedure
+    End_Object
+
+    // Arrastrar una asignacion al catalogo para eliminarla
+    Object oDragQuitarPosicion is a cWebDragDropHelper
+        Send RegisterDragSource oListaAsignadas C_WebDragListRow
+        Send RegisterDropTarget oListaTotales C_WebDropOnControl
+
+        Procedure OnDrop Handle hoDragSource Handle hoDropTarget WebDropPosition eDropPosition
+            tWebListDragData tDragData
+
+            If (hoDragSource = oListaAsignadas and hoDropTarget = oListaTotales) Begin
+                Get DragData of hoDragSource to tDragData
+                Send QuitarPosicion of oSelectJugadorPosicion tDragData.data.sRowId
+            End
+        End_Procedure
+    End_Object
+
+    // Alta de una relacion jugador-posicion
+    Procedure AnadirPosicion String sRowId
+        Boolean bReadOnly bHasJugador bFound bError
+        Integer iJugador iPosicion iJugadorActual
+        RowId riPosicion
+
+        Get IsViewReadOnly to bReadOnly
+        Get HasRecord of ojugador_DD to bHasJugador
+        If (bReadOnly or not(bHasJugador)) Procedure_Return
+
+        If (sRowId = "") Begin
+            Send UserError "Selecciona una posicion de la lista izquierda." "Editar posiciones"
+            Procedure_Return
+        End
+
+        Get Field_Current_Value of ojugador_DD Field jugador.ID to iJugador
+        Move (DeserializeRowId(sRowId)) to riPosicion
+        Get FindByRowIdEx of oposicionesTotales_DD posicion.File_Number riPosicion to bFound
+        If (not(bFound)) Begin
+            Send UserError "La posicion seleccionada no existe." "Editar posiciones"
+            Procedure_Return
+        End
+        Get Field_Current_Value of oposicionesTotales_DD Field posicion.ID to iPosicion
+
+        // El indice 2 contiene JugadorID y PosicionID
+        Clear jugadorposicion
+        Move iJugador to jugadorposicion.JugadorID
+        Move iPosicion to jugadorposicion.PosicionID
+        Find EQ jugadorposicion by Index.2
+        Move (Found) to bFound
+        If (bFound) Begin
+            Send UserError "La posicion ya esta asignada a este jugador." "Editar posiciones"
+            Procedure_Return
+        End
+
+        // La restriccion mantiene el jugador padre al limpiar el hijo
+        Send Clear of ojugadorposicion_DD
+        Get FindByRowIdEx of oposicion_DD posicion.File_Number riPosicion to bFound
+        If (not(bFound)) Procedure_Return
+
+        Get Field_Current_Value of ojugador_DD Field jugador.ID to iJugadorActual
+        If (iJugadorActual <> iJugador) Begin
+            Send UserError "No se ha podido conservar el jugador seleccionado." "Editar posiciones"
+            Procedure_Return
+        End
+        Get Field_Current_Value of oposicion_DD Field posicion.ID to iPosicion
+        Set Field_Changed_Value of ojugadorposicion_DD Field jugadorposicion.PosicionID to iPosicion
+
+        Get Request_Validate of ojugadorposicion_DD to bError
+        If (not(bError)) Begin
+            Send Request_Save of ojugadorposicion_DD
+            Move (Err) to bError
+            If (not(bError)) Send RefreshListFromDD of oListaAsignadas
+        End
+    End_Procedure
+
+    // Baja de una relacion, no de la posicion del catalogo
+    Procedure QuitarPosicion String sRowId
+        Boolean bReadOnly bHasJugador bFound bError
+        Integer iJugador iJugadorRelacion
+        RowId riRelacion
+
+        Get IsViewReadOnly to bReadOnly
+        Get HasRecord of ojugador_DD to bHasJugador
+        If (bReadOnly or not(bHasJugador)) Procedure_Return
+
+        If (sRowId = "") Begin
+            Send UserError "Selecciona una posicion de la lista derecha." "Editar posiciones"
+            Procedure_Return
+        End
+
+        Get Field_Current_Value of ojugador_DD Field jugador.ID to iJugador
+        Move (DeserializeRowId(sRowId)) to riRelacion
+        Get FindByRowIdEx of ojugadorposicion_DD jugadorposicion.File_Number riRelacion to bFound
+        If (not(bFound)) Begin
+            Send UserError "La asignacion seleccionada no existe." "Editar posiciones"
+            Procedure_Return
+        End
+        Get Field_Current_Value of ojugadorposicion_DD Field jugadorposicion.JugadorID to iJugadorRelacion
+        If (iJugadorRelacion <> iJugador) Begin
+            Send UserError "La asignacion no pertenece al jugador seleccionado." "Editar posiciones"
+            Procedure_Return
+        End
+
+        Send Request_Delete of ojugadorposicion_DD
+        Move (Err) to bError
+        If (not(bError)) Send FindFromTop of oListaAsignadas
+    End_Procedure
+
+    Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
+        Forward Send OnNavigateForward NavigateData hoInvokingView hoInvokingObject
+        Send FindFromTop of oListaTotales
+        Send FindFromTop of oListaAsignadas
+    End_Procedure
+End_Object

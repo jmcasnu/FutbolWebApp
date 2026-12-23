@@ -1,21 +1,22 @@
-﻿
-Use cWebView.pkg
+﻿Use cWebView.pkg
 Use cWebList.pkg
 Use cWebMenuGroup.pkg
 Use cWebMenuItem.pkg
 Use cWebColumnButton.pkg
 Use cWebColumn.pkg
+Use cWebHtmlBox.pkg
 
 Use cligaDataDictionary.dd
 Use cequipoDataDictionary.dd
 
 Object oSelectEquipo is a cWebView
-    Set psCaption to "Vista de selección de equipos"
+    Set psCaption to "Equipos"
     Set peWebViewStyle to wvsDrilldown
     Set peViewType to vtSelect
     Set piColumnCount to 12
     Set pbShowCaption to False
-    Set piMaxWidth to 1024
+    Set piMaxWidth to 1100
+    Set psCSSClass to "FootballSelect"
 
     Object oliga_DD is a cligaDataDictionary
     End_Object
@@ -27,30 +28,36 @@ Object oSelectEquipo is a cWebView
     Set Main_DD to oequipo_DD
     Set Server to oequipo_DD
 
+    Object oSelectHeader is a cWebHtmlBox
+        Set piColumnSpan to 12
+        Set pbShowLabel to False
+
+        Set psHtml to '<div class="football-view-header"><div><h1>Equipos</h1><p>Consulta y gestiona los equipos registrados.</p></div><span class="football-icon icon-teams"></span></div>'
+    End_Object
+
     Object oList is a cWebList
         Set piColumnSpan to 0
-        Set psCSSClass to "MobileList"
         Set pbServerOnRowClick to True
-        Set pbFillHeight to True
-        Set pbShowHeader to False
+        Set pbFillHeight to False
+        Set pbScroll to False
+        Set pbShowHeader to True
         Set piSortColumn to 0
 
         WebRegisterPath ntNavigateForward oZoomEquipo
 
         Object oequipoNombre is a cWebColumn
             Entry_Item equipo.Nombre
-            Set psCaption to "equipo.Nombre"
-            Set piWidth to 1201
+            Set psCaption to "Nombre"
+            Set piWidth to 100
         End_Object
 
         Object oDetailButton is a cWebColumnButton
-            Set psCaption to "btn"
-            Set piWidth to 45
+            Set psCaption to ""
+            Set piWidth to 60
             Set pbFixedWidth to True
             Set pbResizable to False
-            Set piListRowSpan to 1
-            Set psBtnCssClass to "WebButtonIcon WebIcon_Info"
-            Set peAlign to alignRight
+            Set psBtnCssClass to "WebButtonIcon WebIcon_Next"
+Set peAlign to alignCenter
 
             WebRegisterPath ntNavigateForward oZoomEquipo
 
@@ -95,32 +102,35 @@ Object oSelectEquipo is a cWebView
 
     Object oActionGroup is a cWebMenuGroup
 
-        Object oSearch is a cWebMenuItem
-            Set psCSSClass to "WebPromptMenuItem"
-            Set psCaption to "Search"
+    Object oSearch is a cWebMenuItem
+        Set psCSSClass to "WebPromptMenuItem"
+        Set psCaption to "Buscar"
+        Set psToolTip to "Buscar registro"
+        Set peActionDisplay to adActionBar
 
-            Procedure OnClick
-                Send Search of oList
-            End_Procedure
-
-        End_Object
-
-        Object oNewButton is a cWebMenuItem
-            Set psCSSClass to "WebClearMenuItem"
-            Set psCaption to "New"
-
-            WebRegisterPath ntNavigateForward oZoomEquipo
-
-            Procedure OnClick
-                Send NavigatePath
-            End_Procedure
-
-            Procedure OnGetNavigateForwardData tWebNavigateData ByRef NavigateData Handle hoToView
-                Move True to NavigateData.bNewRecord
-            End_Procedure
-
-        End_Object
+        Procedure OnClick
+            Send Search of oList
+        End_Procedure
     End_Object
+
+    Object oNewButton is a cWebMenuItem
+        Set psCSSClass to "WebClearMenuItem FootballActionNew"
+        Set psCaption to "Nuevo"
+        Set psToolTip to "Crear nuevo registro"
+        Set peActionDisplay to adActionBar
+
+        WebRegisterPath ntNavigateForward oZoomEquipo
+
+        Procedure OnClick
+            Send NavigatePath
+        End_Procedure
+
+        Procedure OnGetNavigateForwardData tWebNavigateData ByRef NavigateData Handle hoToView
+            Move True to NavigateData.bNewRecord
+        End_Procedure
+    End_Object
+
+End_Object
 
     Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
         WebSet pbRender of oNewButton to True
