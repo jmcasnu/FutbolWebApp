@@ -1,0 +1,2014 @@
+/* FutbolWebApp - Sprint 3 */
+
+/* Variables y tema DataFlex */
+
+:root {
+    --football-primary-dark: #12372A;
+    --football-primary: #166534;
+    --football-background: #F0F4F2;
+    --football-surface: #FFFFFF;
+    --football-icon-bg: #E5F3EB;
+    --football-text: #1E293B;
+    --football-text-secondary: #64748B;
+    --football-border: #DCE7DF;
+    --football-radius: 14px;
+    --football-shadow: 0 3px 12px rgba(18, 55, 42, 0.06);
+    --df-MainDark: #12372A;
+    --df-MainRegular: #166534;
+    --df-MainMedium: #1C7040;
+    --df-MainLight: #23764A;
+    --df-MainLight2: #A7D7B5;
+    --df-MainLight3: #DCFCE7;
+    --df-MainLight4: #F0FDF4;
+    --df-Grayscale1: #1E293B;
+    --df-Grayscale2: #475569;
+    --df-Grayscale3: #64748B;
+    --df-Grayscale4: #A8B9AF;
+    --df-Grayscale5: #DCE7DF;
+    --df-Grayscale6: #F0F4F2;
+    --df-Grayscale7: #F7FAF8;
+    --df-Grayscale8: #FFFFFF;
+    --df-TxtFont: "Segoe UI", Arial, Helvetica, sans-serif;
+    --df-TxtSize: 15px;
+    --df-BtnBackgroundColor: #166534;
+    --df-BtnFocusColor: #12372A;
+    --df-BtnTextColor: #FFFFFF;
+    --df-BtnBorderRadius: 8px;
+    --df-BtnHeight: 36px;
+    --df-CtrBorderRadius: 8px;
+    --df-CtrBorderColor: #DCE7DF;
+    --df-FrmBorderRadius: 8px;
+    --df-FrmBorderColor: #DCE7DF;
+}
+
+/* Estilos generales */
+
+body,
+.WebApp {
+    background-color: var(--football-background);
+    color: var(--football-text);
+    font-family: var(--df-TxtFont);
+}
+
+/* Cabecera y navegación */
+
+#OWEBAPP .HeaderPanel {
+    background-color: #102D23;
+    color: #FFFFFF;
+    box-shadow: 0 3px 12px rgba(16, 45, 35, 0.12);
+}
+
+#OWEBAPP .HeaderPanel .WebContainer {
+    background-color: #102D23;
+}
+
+#OWEBAPP .HeaderPanel .WebMenuButton button::before,
+#OWEBAPP .HeaderPanel .WebBack_Icon button::before,
+#OWEBAPP .HeaderPanel .WebActionBar .WebItm_Icon::before {
+    color: #FFFFFF;
+}
+
+#OWEBAPP .HeaderPanel .WebMenuButton button:hover::before,
+#OWEBAPP .HeaderPanel .WebBack_Icon button:hover::before,
+#OWEBAPP .HeaderPanel .WebActionBar .WebMenuItem:hover .WebItm_Icon::before {
+    color: #86EFAC;
+}
+
+#OWEBAPP .HeaderPanel .WebCrumbs_Horiz {
+    background-color: #FFFFFF;
+    box-shadow: inset 0 -1px 0 #DCE7DF;
+}
+
+#OWEBAPP .HeaderPanel .WebCrumbs_Horiz ul.WebCrumbs {
+    background-color: #FFFFFF;
+}
+
+#OWEBAPP .HeaderPanel .WebCrumbs_Horiz ul.WebCrumbs li,
+#OWEBAPP .HeaderPanel .WebCrumbs_Horiz ul.WebCrumbs li div {
+    background-color: #FFFFFF;
+    color: #166534;
+    font-weight: 500;
+    text-shadow: none;
+}
+
+#OWEBAPP .HeaderPanel .WebCrumbs_Horiz .WebCrumb_Arrow::before {
+    border-left-color: #DCE7DF;
+}
+
+#OWEBAPP .HeaderPanel .WebCrumbs_Horiz .WebCrumb_Arrow::after {
+    border-left-color: #FFFFFF;
+}
+
+#OWEBAPP .HeaderPanel .WebCrumbs_Horiz .WebCrumb_Item .WebCrumb_Caption:hover {
+    color: #102D23;
+}
+
+/* Menú principal */
+
+.WebFlPnl.WebMBPanel {
+    margin-top: 16px;
+    overflow: visible;
+    filter: none;
+}
+
+.WebFlPnl.WebMBPanel > .WebContainer {
+    background: var(--football-surface);
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow:
+        0 0 12px rgba(16, 45, 35, 0.18),
+        0 8px 24px rgba(16, 45, 35, 0.28);
+}
+
+.WebFlPnl.WebMBPanel > .WebContainer > .WebCon_Sizer > .WebCon_Content {
+    padding: 0;
+}
+
+.WebFlPnl.WebMBPanel .WebMenuList.WebControl > .WebCon_Inner {
+    background: var(--football-surface);
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.WebFlPnl.WebMBPanel .WebMenuWrp {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.WebFlPnl.WebMBPanel .WebMenuList .WebML_Title {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 45px;
+    padding: 0 16px;
+    background: #102D23;
+}
+
+.WebFlPnl.WebMBPanel .WebMenuList .WebML_Caption {
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 0;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.WebFlPnl.WebMBPanel .WebMenuList li.WebMenuItem > div {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--football-border);
+}
+
+.WebFlPnl.WebMBPanel .WebMenuList li a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--football-primary-dark);
+}
+
+.WebFlPnl.WebMBPanel .WebMenuList li.Web_Disabled a {
+    color: var(--df-Grayscale4);
+}
+
+.WebFlPnl.WebMBPanel .WebMenuList li.WebML_Item.Web_Enabled:hover,
+.WebFlPnl.WebMBPanel .WebMenuList li.WebML_Item.WebML_Back:hover,
+.WebFlPnl.WebMBPanel .WebMenuList li.Web_Enabled:focus-within {
+    background-color: #CEE4D5;
+    box-shadow: inset 0 0 8px rgba(16, 45, 35, 0.12);
+}
+
+.WebFlPnl.WebMBPanel .WebMenuList li.WebML_Item {
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.WebFlPnl.WebMBPanel .WebMenuList li.WebML_Item.Web_Enabled:hover a,
+.WebFlPnl.WebMBPanel .WebMenuList li.WebML_Item.WebML_Back:hover a {
+    color: var(--football-primary);
+}
+
+.WebFlPnl.WebMBPanel .WebMenuList li.WebItm_HasSub::before,
+.WebFlPnl.WebMBPanel .WebMenuList .WebML_Back::before {
+    color: var(--football-primary);
+}
+
+/* Dashboard y bienvenida */
+
+.FootballDashboard {
+    background-color: var(--football-background);
+}
+
+#OWEBAPP .FootballMainPanel {
+    box-sizing: border-box;
+    padding: 20px 18px 26px;
+}
+
+#OWEBAPP .FootballMainPanel > .WebCon_Sizer {
+    max-width: 1060px;
+    margin-inline: auto;
+}
+
+#OWEBAPP .football-welcome {
+    box-sizing: border-box;
+    width: 100%;
+    background: linear-gradient(115deg, #102D23 0%, #166534 65%, #23764A 100%);
+    border: none;
+    border-radius: 18px;
+    padding: 32px;
+    margin-bottom: 12px;
+    box-shadow: 0 8px 24px rgba(18, 55, 42, 0.14);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 165px;
+}
+
+#OWEBAPP .football-welcome .football-eyebrow {
+    display: block;
+    color: #BBF7D0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    margin-bottom: 12px;
+}
+
+#OWEBAPP .football-welcome h1 {
+    margin: 0 0 8px;
+    color: #FFFFFF;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+#OWEBAPP .football-welcome p {
+    margin: 0 0 14px;
+    font-size: 17px;
+    font-weight: 500;
+    color: #E5F3EB;
+}
+
+#OWEBAPP .football-welcome .football-welcome-info {
+    display: block;
+    font-size: 14px;
+    color: #D1E7D7;
+    line-height: 1.6;
+    max-width: 70%;
+}
+
+#OWEBAPP .football-welcome::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 35px;
+    width: 185px;
+    height: 185px;
+    transform: translateY(-50%) rotate(-12deg);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140' fill='none' stroke='white' stroke-width='1.5'%3E%3Crect x='14' y='12' width='112' height='116' rx='3'/%3E%3Cpath d='M70 12V128 M14 45H37V95H14 M126 45H103V95H126'/%3E%3Ccircle cx='70' cy='70' r='20'/%3E%3Ccircle cx='70' cy='70' r='2' fill='white'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    opacity: 0.14;
+    pointer-events: none;
+    z-index: -1;
+}
+
+#OWEBAPP .football-section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--football-primary-dark);
+    margin: 16px 0 10px;
+}
+
+/* Tarjetas de gestión */
+
+.FootballTile {
+    box-sizing: border-box;
+    padding: 6px;
+}
+
+#OWEBAPP .football-card {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 145px;
+    padding: 20px;
+    background-color: var(--football-surface);
+    border: 1px solid var(--football-border);
+    border-radius: var(--football-radius);
+    box-shadow: var(--football-shadow);
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+}
+
+#OWEBAPP .football-card:hover {
+    transform: none;
+    background-color: #F7FBF8;
+    border-color: var(--football-primary);
+    box-shadow: inset 0 0 0 1px var(--football-primary);
+}
+
+#OWEBAPP .football-card:focus-visible {
+    outline: 2px solid var(--football-primary);
+    outline-offset: -3px;
+}
+
+.football-card-top {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.football-card-title {
+    display: block;
+    color: var(--football-primary-dark);
+    font-size: 20px;
+    font-weight: 650;
+    margin-bottom: 5px;
+}
+
+.football-card-description {
+    display: block;
+    color: var(--football-text-secondary);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.football-arrow {
+    position: absolute;
+    top: 50%;
+    right: 24px;
+    display: block;
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid var(--football-primary);
+    border-right: 2px solid var(--football-primary);
+    transform: translateY(-50%) rotate(45deg);
+    transition: border-color 0.15s ease;
+}
+
+.football-card:hover .football-arrow {
+    border-color: var(--football-primary-dark);
+}
+
+/* Iconos SVG */
+
+.football-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background-color: var(--football-icon-bg);
+    flex-shrink: 0;
+}
+
+.football-icon::before {
+    content: "";
+    display: block;
+    width: 26px;
+    height: 26px;
+    background-color: var(--football-primary);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+    mask-image: var(--icon);
+    -webkit-mask-image: var(--icon);
+}
+
+.icon-players::before {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E");
+}
+
+.icon-coaches::before {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='4' width='14' height='18' rx='2'/%3E%3Crect x='9' y='2' width='6' height='4' rx='1'/%3E%3Cpath d='M9 10h6M9 14h6M9 18h4'/%3E%3C/svg%3E");
+}
+
+.icon-teams::before {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22S3 18 3 10V5l9-3 9 3v5c0 8-9 12-9 12Z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
+}
+
+.icon-leagues::before {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 21h8M12 17v4M7 3h10v7a5 5 0 0 1-10 0V3ZM7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4'/%3E%3C/svg%3E");
+}
+
+.icon-positions::before {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Cpath d='M12 4v16M2 9h4v6H2M22 9h-4v6h4'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+}
+
+/* Vistas Select */
+
+.FootballSelect {
+    background-color: var(--football-background);
+}
+
+#OWEBAPP .football-view-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-sizing: border-box;
+    background: linear-gradient(115deg, #102D23, #166534);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--football-shadow);
+}
+
+#OWEBAPP .football-view-header h1 {
+    color: #FFFFFF;
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+#OWEBAPP .football-view-header p {
+    color: #E5F3EB;
+    font-size: 14px;
+    margin: 0;
+}
+
+#OWEBAPP .football-view-header .football-icon {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+#OWEBAPP .football-view-header .football-icon::before {
+    background-color: #FFFFFF;
+}
+
+/* Tabla */
+
+#OWEBAPP :is(.FootballSelect, .FootballZoomTeams) .WebList.WebControl > .WebCon_Inner {
+    background-color: var(--football-surface);
+    border: 1px solid var(--football-border);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(18, 55, 42, 0.08);
+    overflow: hidden;
+}
+
+#OWEBAPP :is(.FootballSelect, .FootballZoomTeams) .WebList_BodyWrp {
+    background-color: var(--football-surface);
+    border-radius: 0 0 12px 12px;
+    overflow: hidden;
+}
+
+/* Encabezados */
+
+#OWEBAPP :is(.FootballSelect, .FootballZoomTeams) .WebList .WebList_Head {
+    background-color: var(--football-icon-bg);
+    color: var(--football-primary-dark);
+    border-bottom: 1px solid var(--football-border);
+    border-radius: 12px 12px 0 0;
+}
+
+#OWEBAPP :is(.FootballSelect, .FootballZoomTeams) .WebList_Head .WebList_ColCap {
+    color: var(--football-primary-dark);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 14px 16px;
+}
+
+#OWEBAPP :is(.FootballSelect, .FootballZoomTeams) .WebList_Head .WebList_Sorted::before,
+#OWEBAPP :is(.FootballSelect, .FootballZoomTeams) .WebList_Head .WebList_SortedReverse::before {
+    display: none;
+}
+
+#OWEBAPP :is(.FootballSelect, .FootballZoomTeams) .WebList_Head .WebList_Sortable {
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+#OWEBAPP :is(.FootballSelect, .FootballZoomTeams) .WebList_Head .WebList_Sortable:hover {
+    background-color: #CEE4D5;
+}
+
+/* Registros */
+
+#OWEBAPP :is(.FootballSelect, .FootballZoomTeams) .WebList .WebList_Row {
+    background-color: var(--football-surface);
+    border-bottom: 1px solid var(--football-border);
+    border-left: 2px solid transparent;
+    transition: background-color 0.15s ease;
+}
+
+#OWEBAPP :is(.FootballSelect, .FootballZoomTeams) .WebList .WebList_Row td {
+    padding: 10px 16px;
+    color: var(--football-text);
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+#OWEBAPP :is(.FootballSelect, .FootballZoomTeams) .WebList .WebList_Row td:first-child {
+    font-weight: 500;
+}
+
+#OWEBAPP .FootballSelect .WebList .WebList_Row:hover {
+    background-color: #EAF5ED;
+    cursor: pointer;
+}
+
+#OWEBAPP :is(.FootballSelect, .FootballZoomTeams) .WebList .WebList_Row.WebList_Selected {
+    background-color: #F4FAF6;
+    border-left-color: transparent;
+}
+
+#OWEBAPP .FootballSelect .WebList .WebList_Row.WebList_Selected:hover {
+    background-color: #DCEEE2;
+}
+
+/* Botón de navegación */
+
+#OWEBAPP .FootballSelect .WebList_Row button.WebButtonIcon.WebIcon_Next {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+#OWEBAPP .FootballSelect .WebList_Row button.WebButtonIcon.WebIcon_Next::before {
+    content: "";
+    display: block;
+    box-sizing: content-box;
+    width: 10px;
+    height: 10px;
+    margin: 0;
+    border-top: 2px solid var(--football-primary);
+    border-right: 2px solid var(--football-primary);
+    transform: translateX(-2px) rotate(45deg);
+    transition: border-color 0.15s ease;
+}
+
+#OWEBAPP .FootballSelect .WebList_Row:hover button.WebButtonIcon.WebIcon_Next::before {
+    border-color: var(--football-primary-dark);
+}
+
+#OWEBAPP .FootballSelect .WebList_Row button.WebButtonIcon.WebIcon_Next:hover {
+    background: transparent;
+    box-shadow: none;
+}
+
+#OWEBAPP .FootballSelect .WebList_Row button.WebButtonIcon.WebIcon_Next:focus-visible {
+    outline: 2px solid var(--football-primary);
+    outline-offset: -2px;
+    border-radius: 6px;
+}
+
+/* Scrollbar */
+
+@media (hover: hover) and (pointer: fine) {
+    #OWEBAPP .FootballSelect .WebList_TableWrp,
+    #OWEBAPP .FootballSelect .WebList_Head {
+        padding-right: 0 !important;
+    }
+
+    #OWEBAPP .FootballSelect .WebList_Scroll {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 10px;
+        z-index: 5;
+        background: transparent;
+        scrollbar-gutter: auto;
+        scrollbar-width: auto;
+        scrollbar-color: auto;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+    }
+
+    #OWEBAPP .FootballSelect .WebList_Scroll:hover,
+    #OWEBAPP .FootballSelect .WebList_Scroll:focus-visible {
+        opacity: 1;
+    }
+
+    #OWEBAPP .FootballSelect .WebList_Scroll::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    #OWEBAPP .FootballSelect .WebList_Scroll::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    #OWEBAPP .FootballSelect .WebList_Scroll::-webkit-scrollbar-thumb {
+        background: #91B09D;
+        border-radius: 10px;
+    }
+
+    #OWEBAPP .FootballSelect .WebList_Scroll::-webkit-scrollbar-thumb:hover {
+        background: #648B73;
+    }
+
+    #OWEBAPP .FootballSelect .WebList_Scroll::-webkit-scrollbar-button {
+        display: none;
+        width: 0;
+        height: 0;
+    }
+
+    #OWEBAPP .FootballSelect .WebList_Scroll::-webkit-scrollbar-corner {
+        background: transparent;
+    }
+}
+
+/* Responsive */
+
+@media screen and (max-width: 600px) {
+    #OWEBAPP .football-view-header {
+        padding: 16px;
+    }
+
+    #OWEBAPP .football-view-header h1 {
+        font-size: 22px;
+    }
+
+    #OWEBAPP .football-view-header p {
+        font-size: 13px;
+    }
+
+    #OWEBAPP :is(.FootballSelect, .FootballZoomTeams) .WebList_Head .WebList_ColCap {
+        font-size: 12px;
+        padding: 10px 6px;
+    }
+
+    #OWEBAPP :is(.FootballSelect, .FootballZoomTeams) .WebList .WebList_Row td {
+        font-size: 12px;
+        padding: 8px 6px;
+    }
+
+    #OWEBAPP .FootballSelect .WebList_Row button.WebButtonIcon.WebIcon_Next {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #OWEBAPP .FootballSelect .WebList_Row,
+    #OWEBAPP .FootballSelect .WebList_Sortable,
+    #OWEBAPP .FootballSelect .WebButtonIcon,
+    #OWEBAPP .FootballSelect .WebButtonIcon.WebIcon_Next::before,
+    #OWEBAPP .FootballSelect .WebList_Scroll {
+        transition: none;
+    }
+}
+
+/* Vistas Zoom */
+
+.FootballZoom {
+    background-color: var(--football-background);
+    --df-FrmBorderTop: 1px;
+    --df-FrmBorderRight: 1px;
+    --df-FrmBorderBottom: 1px;
+    --df-FrmBorderLeft: 1px;
+    --df-FrmBorderRadius: 8px;
+    --df-FrmBorderColor: #DCE7DF;
+    --df-CtrHeight: 34px;
+}
+
+#OWEBAPP .FootballZoom .FootballZoomCard.WebGroup > .WebCon_Inner {
+    margin: 0 0 16px;
+}
+
+#OWEBAPP .FootballZoom .FootballZoomCard.WebGroup > .WebCon_Inner > div > .WebContainer {
+    background: var(--football-surface);
+    border: 1px solid var(--football-border);
+    border-radius: var(--football-radius);
+    box-shadow: var(--football-shadow);
+}
+
+#OWEBAPP .FootballZoom .FootballZoomCard.WebGroup > .WebCon_Inner > div > .WebContainer > .WebCon_Sizer > .WebCon_Content {
+    padding: 58px 22px 22px;
+}
+
+#OWEBAPP .FootballZoom .FootballZoomCard.WebGroup > .WebCon_Inner > div > .WebGrp_Caption {
+    top: 16px;
+    left: 22px;
+    padding: 0;
+    color: var(--football-primary-dark);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+#OWEBAPP .FootballZoom .WebForm label {
+    color: var(--football-text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#OWEBAPP .FootballZoom .WebForm > .WebCon_TopLabel > label {
+    margin-bottom: 6px;
+    padding-left: 2px;
+    text-align: left;
+}
+
+#OWEBAPP .FootballZoom .WebForm .WebFrm_Wrapper {
+    background-color: var(--football-surface);
+    border-radius: 8px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#OWEBAPP .FootballZoom .WebForm input,
+#OWEBAPP .FootballZoom .WebForm .WebDynFrm {
+    box-sizing: border-box;
+    padding: 0 12px;
+    color: var(--football-text);
+    font-size: 14px;
+}
+
+#OWEBAPP .FootballZoom .FootballZoomTeamID.WebForm input,
+#OWEBAPP .FootballZoom .FootballZoomTeamID.WebForm .WebDynFrm {
+    text-align: center;
+}
+
+#OWEBAPP .FootballZoom .WebForm.Web_ReadOnly .WebFrm_Wrapper,
+#OWEBAPP .FootballZoom .WebForm.Web_Disabled .WebFrm_Wrapper {
+    background-color: #F7FAF8;
+}
+
+#OWEBAPP .FootballZoom .WebForm.Web_Enabled.WebCon_Focus:not(.WebError) .WebFrm_Wrapper {
+    border-color: var(--football-primary);
+    box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.10);
+}
+
+#OWEBAPP .FootballZoom .WebForm .WebFrm_Prompt::before {
+    color: var(--football-primary);
+}
+
+#OWEBAPP .FootballZoom .FootballZoomAction.WebButton > .WebCon_Inner {
+    padding-top: 8px;
+}
+
+#OWEBAPP .FootballZoom .FootballZoomAction.WebButton button {
+    border-radius: 8px;
+    font-weight: 600;
+    min-height: 36px;
+}
+
+#OWEBAPP .FootballZoom .FootballZoomAction.WebButton.Web_Enabled button:hover {
+    background-color: var(--football-primary-dark);
+}
+
+@media screen and (max-width: 600px) {
+    #OWEBAPP .FootballZoom .FootballZoomCard.WebGroup > .WebCon_Inner > div > .WebContainer > .WebCon_Sizer > .WebCon_Content {
+        padding: 48px 12px 14px;
+    }
+
+    #OWEBAPP .FootballZoom .FootballZoomCard.WebGroup > .WebCon_Inner > div > .WebGrp_Caption {
+        top: 14px;
+        left: 12px;
+        font-size: 16px;
+    }
+}
+
+/* Footer */
+
+#OWEBAPP .FootballDashboard.WebInlineView > .WebContainer {
+    padding: 0;
+}
+
+#OWEBAPP .FootballFooterPanel {
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #E2EAE5;
+    border-top: 1px solid var(--football-border);
+    padding: 0;
+    margin: 0;
+}
+
+#OWEBAPP .FootballFooterPanel .WebCon_Content,
+#OWEBAPP .FootballFooterPanel .WebHtmlBox > .WebCon_Inner,
+#OWEBAPP .FootballFooterPanel .WebHtml_Wrp {
+    padding: 0;
+    margin: 0;
+}
+
+#OWEBAPP .FootballFooterPanel .WebHtmlBox > .WebCon_Inner {
+    min-height: 0;
+}
+
+#OWEBAPP .FootballFooterPanel .football-footer {
+    text-align: center;
+    color: #475569;
+    font-size: 12px;
+    line-height: 18px;
+    padding: 10px 8px;
+    margin: 0;
+}
+
+/* Responsive y accesibilidad */
+
+@media screen and (min-width: 768px) {
+    #OWEBAPP .FootballMainPanel {
+        padding: 12px 18px 8px;
+    }
+
+    #OWEBAPP .football-welcome {
+        padding: 24px 28px;
+        min-height: 150px;
+        margin-bottom: 6px;
+    }
+
+    #OWEBAPP .football-welcome .football-eyebrow {
+        margin-bottom: 8px;
+    }
+
+    #OWEBAPP .football-welcome p {
+        margin-bottom: 8px;
+    }
+
+    #OWEBAPP .football-welcome::after {
+        width: 160px;
+        height: 160px;
+    }
+
+    #OWEBAPP .football-section-title {
+        margin: 12px 0 6px;
+    }
+
+    .FootballDashboard .FootballTile {
+        padding: 4px 6px;
+    }
+
+    #OWEBAPP .football-card {
+        min-height: 120px;
+        padding: 14px 20px;
+    }
+
+    .FootballDashboard .football-card-top {
+        margin-bottom: 10px;
+    }
+
+    .FootballDashboard .football-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+    }
+
+    .FootballDashboard .football-card-title {
+        font-size: 18px;
+        margin-bottom: 4px;
+    }
+
+}
+
+@media screen and (max-width: 600px) {
+    #OWEBAPP .FootballMainPanel {
+        padding: 20px 4px 12px;
+    }
+
+    .football-card-title {
+        font-size: 18px;
+    }
+
+    #OWEBAPP .football-welcome {
+        padding: 24px 20px;
+        min-height: auto;
+    }
+
+    #OWEBAPP .football-welcome h1 {
+        font-size: 26px;
+    }
+
+    #OWEBAPP .football-welcome p {
+        font-size: 15px;
+    }
+
+    #OWEBAPP .football-welcome .football-welcome-info {
+        max-width: 100%;
+        font-size: 13px;
+    }
+
+    #OWEBAPP .football-welcome::after {
+        width: 120px;
+        height: 120px;
+        right: 5px;
+        opacity: 0.07;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #OWEBAPP .football-card,
+    .football-arrow,
+    .WebFlPnl.WebMBPanel .WebMenuList li.WebML_Item {
+        transition: none;
+    }
+}
+
+/* Inicio de sesión */
+
+#OWEBAPP:has(.LoginBackground.WebApp),
+#OWEBAPP.LoginBackground.WebApp,
+#OWEBAPP .LoginBackground.WebApp {
+    background: radial-gradient(ellipse at 75% 15%, #23764A 0%, #166534 24%, #102D23 76%);
+}
+
+#OWEBAPP .LoginBackground.WebApp .WebContainer,
+#OWEBAPP .LoginBackground.WebApp .WebCon_Sizer,
+#OWEBAPP .LoginBackground.WebApp .WebCon_Main,
+#OWEBAPP .LoginBackground.WebApp .WebCon_ContentWrp,
+#OWEBAPP .LoginBackground.WebApp .WebCon_Content {
+    background-color: transparent;
+}
+
+#OWEBAPP .FootballLogin.WebInlineView,
+#OWEBAPP .FootballLogin.WebInlineView > .WebContainer {
+    background-color: transparent;
+}
+
+#OWEBAPP .FootballLogin label.WebWin_title {
+    display: none;
+}
+
+#OWEBAPP .FootballLogin {
+    --df-FrmBorderTop: 1px;
+    --df-FrmBorderRight: 1px;
+    --df-FrmBorderBottom: 1px;
+    --df-FrmBorderLeft: 1px;
+    --df-FrmBorderColor: var(--football-border);
+    --df-FrmBorderRadius: 8px;
+}
+
+#OWEBAPP .FootballLogin .FootballLoginCard.WebGroup > .WebCon_Inner {
+    margin: 12px 8px 0;
+    background: transparent;
+}
+
+#OWEBAPP .FootballLogin .FootballLoginCard.WebGroup > .WebCon_Inner > div {
+    background: transparent;
+}
+
+#OWEBAPP .FootballLogin .FootballLoginCard.WebGroup > .WebCon_Inner > div > .WebContainer {
+    background: var(--football-surface);
+    border: 1px solid var(--football-border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.18);
+}
+
+#OWEBAPP .FootballLogin .FootballLoginCard.WebGroup > .WebCon_Inner > div > .WebContainer > .WebCon_Sizer > .WebCon_Content {
+    padding: 28px;
+}
+
+#OWEBAPP .football-login-brand {
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--football-border);
+}
+
+#OWEBAPP .football-login-brand .football-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 12px;
+    border-radius: 16px;
+}
+
+#OWEBAPP .football-login-brand .football-icon::before {
+    width: 36px;
+    height: 36px;
+}
+
+#OWEBAPP .football-login-brand h1 {
+    margin: 0 0 4px;
+    color: var(--football-primary-dark);
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+#OWEBAPP .football-login-brand p,
+#OWEBAPP .football-login-intro p {
+    margin: 0;
+    color: var(--football-text-secondary);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#OWEBAPP .football-login-intro {
+    padding: 20px 0 12px;
+}
+
+#OWEBAPP .football-login-intro h2 {
+    margin: 0 0 4px;
+    color: var(--football-primary-dark);
+    font-size: 20px;
+    font-weight: 600;
+}
+
+#OWEBAPP .FootballLogin .WebForm > .WebCon_TopLabel > label {
+    padding-left: 2px;
+    margin-bottom: 6px;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#OWEBAPP .FootballLogin .WebForm > .WebCon_Inner {
+    margin-bottom: 12px;
+}
+
+#OWEBAPP .FootballLogin .WebForm .WebFrm_Wrapper {
+    background: #F7FAF8;
+    border: 1px solid var(--football-border);
+    border-radius: 8px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#OWEBAPP .FootballLogin .WebForm input,
+#OWEBAPP .FootballLogin .WebForm .WebDynFrm {
+    height: 42px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    font-size: 14px;
+    color: var(--football-text);
+}
+
+#OWEBAPP .FootballLogin .WebForm input::placeholder {
+    color: #64748B;
+}
+
+#OWEBAPP .FootballLogin .WebForm input:-webkit-autofill,
+#OWEBAPP .FootballLogin .WebForm input:-webkit-autofill:hover {
+    -webkit-box-shadow: 0 0 0 1000px #F7FAF8 inset;
+    -webkit-text-fill-color: var(--football-text);
+    caret-color: var(--football-text);
+    border-radius: 6px;
+}
+
+#OWEBAPP .FootballLogin .WebForm input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset;
+    -webkit-text-fill-color: var(--football-text);
+    caret-color: var(--football-text);
+}
+
+#OWEBAPP .FootballLogin .WebForm.Web_Enabled.WebCon_Focus:not(.WebError) .WebFrm_Wrapper {
+    background: var(--football-surface);
+    border-color: var(--football-primary);
+    box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.10);
+}
+
+#OWEBAPP .FootballLogin .LoginWarning .WebLabel_content {
+    background: #FEF2F2;
+    color: #B91C1C;
+    border: 1px solid #FECACA;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+#OWEBAPP .FootballLogin .WebButton button {
+    min-height: 46px;
+    border-radius: 8px;
+    background-color: var(--football-primary);
+    color: #FFFFFF;
+    box-shadow: none;
+    text-transform: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+#OWEBAPP .FootballLogin .WebButton.Web_Enabled button:hover,
+#OWEBAPP .FootballLogin .WebButton.Web_Enabled button:focus {
+    background-color: var(--football-primary-dark);
+}
+
+#OWEBAPP .FootballLogin .WebButton.Web_Enabled button:focus-visible {
+    outline: 2px solid var(--football-primary);
+    outline-offset: 3px;
+}
+
+#OWEBAPP .football-login-footer {
+    padding: 14px 0 8px;
+    text-align: center;
+    color: #D7E9DE;
+    font-size: 12px;
+}
+
+@media screen and (max-width: 600px) {
+    #OWEBAPP .FootballLogin .FootballLoginCard.WebGroup > .WebCon_Inner > div > .WebContainer > .WebCon_Sizer > .WebCon_Content {
+        padding: 18px;
+    }
+
+    #OWEBAPP .football-login-brand h1 {
+        font-size: 24px;
+    }
+
+    #OWEBAPP .football-login-brand .football-icon {
+        width: 52px;
+        height: 52px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #OWEBAPP .FootballLogin .WebFrm_Wrapper,
+    #OWEBAPP .FootballLogin .WebButton button {
+        transition: none;
+    }
+}
+
+/* Acciones de las vistas Zoom */
+
+#OWEBAPP .HeaderPanel .WebActionBar .FootballActionSave {
+    --football-action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M19%2021H5a2%202%200%200%201-2-2V5a2%202%200%200%201%202-2h12l4%204v12a2%202%200%200%201-2%202Z%22%2F%3E%3Cpath%20d%3D%22M7%203v6h10V3M7%2021v-8h10v8%22%2F%3E%3C%2Fsvg%3E");
+}
+
+#OWEBAPP .HeaderPanel .WebActionBar .FootballActionDiscard {
+    --football-action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%2014%204%209l5-5M4%209h11a5%205%200%200%201%200%2010h-3%22%2F%3E%3C%2Fsvg%3E");
+}
+
+#OWEBAPP .HeaderPanel .WebActionBar .FootballActionDelete {
+    --football-action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%206h18M8%206V3h8v3M5%206l1%2014h12l1-14M10%2010v6M14%2010v6%22%2F%3E%3C%2Fsvg%3E");
+}
+
+#OWEBAPP .HeaderPanel .WebActionBar .WebMenuItem.FootballActionSave > div > span.WebItm_Icon,
+#OWEBAPP .HeaderPanel .WebActionBar .WebMenuItem.FootballActionDiscard > div > span.WebItm_Icon,
+#OWEBAPP .HeaderPanel .WebActionBar .WebMenuItem.FootballActionDelete > div > span.WebItm_Icon {
+    position: relative;
+}
+
+#OWEBAPP .HeaderPanel .WebActionBar .WebMenuItem.FootballActionSave > div > span.WebItm_Icon::before,
+#OWEBAPP .HeaderPanel .WebActionBar .WebMenuItem.FootballActionDiscard > div > span.WebItm_Icon::before,
+#OWEBAPP .HeaderPanel .WebActionBar .WebMenuItem.FootballActionDelete > div > span.WebItm_Icon::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    float: none;
+    box-sizing: border-box;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    padding: 0;
+    background-color: currentColor;
+    transform: translate(-50%, -50%);
+    -webkit-mask: var(--football-action-icon) center / contain no-repeat;
+    mask: var(--football-action-icon) center / contain no-repeat;
+    transition: background-color 0.15s ease;
+}
+
+#OWEBAPP .HeaderPanel .WebActionBar .WebMenuItem.FootballActionDelete.Web_Enabled:hover > div > span.WebItm_Icon::before,
+#OWEBAPP .HeaderPanel .WebActionBar .WebMenuItem.FootballActionDelete.Web_Enabled:focus-visible > div > span.WebItm_Icon::before {
+    color: #FCA5A5;
+}
+
+
+/* Acciones de las vistas Select */
+
+#OWEBAPP .HeaderPanel .WebPanel > .WebCon_Sizer:has(> .WebCon_Content > .WebActionBar .FootballActionNew) {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#OWEBAPP .HeaderPanel .WebActionBar:has(.FootballActionNew) > .WebCon_Inner > div {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+#OWEBAPP .HeaderPanel .WebActionBar:has(.FootballActionNew) ul.WebBarRoot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin: 0;
+    padding: 0;
+}
+
+#OWEBAPP .HeaderPanel .WebActionBar ul.WebBarRoot > .WebMenuItem.FootballActionNew,
+#OWEBAPP .HeaderPanel .WebActionBar ul.WebBarRoot > .WebMenuItem.WebPromptMenuItem {
+    height: 40px;
+    box-sizing: border-box;
+    padding: 0;
+    vertical-align: middle;
+}
+
+#OWEBAPP .HeaderPanel .WebActionBar ul.WebBarRoot > .WebMenuItem.FootballActionNew > div,
+#OWEBAPP .HeaderPanel .WebActionBar ul.WebBarRoot > .WebMenuItem.WebPromptMenuItem > div {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 0 3px;
+}
+
+#OWEBAPP .HeaderPanel .WebActionBar .WebMenuItem.FootballActionNew {
+    --football-action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203.5v17M3.5%2012h17%22%2F%3E%3C%2Fsvg%3E");
+}
+
+#OWEBAPP .HeaderPanel .WebActionBar .WebMenuItem.WebPromptMenuItem {
+    --football-action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210.5%22%20cy%3D%2210.5%22%20r%3D%227%22%2F%3E%3Cpath%20d%3D%22M15.5%2015.5l5%205%22%2F%3E%3C%2Fsvg%3E");
+}
+
+#OWEBAPP .HeaderPanel .WebActionBar .WebMenuItem.FootballActionNew > div > span.WebItm_Icon,
+#OWEBAPP .HeaderPanel .WebActionBar .WebMenuItem.WebPromptMenuItem > div > span.WebItm_Icon {
+    position: relative;
+    box-sizing: border-box;
+    width: 32px;
+    height: 32px;
+    vertical-align: middle;
+    padding: 0;
+}
+
+#OWEBAPP .HeaderPanel .WebActionBar .WebMenuItem.FootballActionNew > div > span.WebItm_Icon::before,
+#OWEBAPP .HeaderPanel .WebActionBar .WebMenuItem.WebPromptMenuItem > div > span.WebItm_Icon::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    float: none;
+    box-sizing: border-box;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    background-color: currentColor;
+    transform: translate(-50%, -50%);
+    -webkit-mask: var(--football-action-icon) center / contain no-repeat;
+    mask: var(--football-action-icon) center / contain no-repeat;
+}
+
+/* Ventana de búsqueda */
+
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) {
+    --df-FrmBorderTop: 1px;
+    --df-FrmBorderRight: 1px;
+    --df-FrmBorderBottom: 1px;
+    --df-FrmBorderLeft: 1px;
+    --df-FrmBorderColor: var(--football-border);
+    --df-FrmBorderRadius: 8px;
+    --df-CtrHeight: 40px;
+    background: var(--football-surface);
+    border: 0;
+    padding: 0;
+    border-radius: var(--football-radius);
+    box-shadow: 0 16px 48px rgba(16, 45, 35, .25);
+    overflow: hidden;
+    font-family: var(--df-TxtFont);
+}
+
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebWin_top_l,
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebWin_top_r,
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebWin_top_c,
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebWin_header,
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebWin_header_r,
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebWin_header_c {
+    background: var(--football-primary-dark);
+    border-radius: 0;
+}
+
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebWin_header {
+    width: auto !important;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-sizing: border-box;
+}
+
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebWin_top_l,
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebWin_top_r,
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebWin_top_c {
+    height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebWin_header_r {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebWin_header_c {
+    min-height: 48px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebWin_title {
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 14px 18px;
+    line-height: 1.4;
+}
+
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebWin_main_l,
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebWin_main_r,
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebWin_main_c,
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebContainer {
+    background: var(--football-surface);
+}
+
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebWin_main_l,
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebWin_main_r {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+}
+
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebWin_main_c {
+    padding: 18px 16px 12px;
+}
+
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebForm .WebFrm_Wrapper {
+    background: #F7FAF8;
+    border: 1px solid var(--football-border);
+    border-radius: 8px;
+}
+
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebForm input,
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebForm .WebDynFrm {
+    box-sizing: border-box;
+    min-height: 40px;
+    padding: 0 12px;
+    color: var(--football-text);
+    font-size: 14px;
+}
+
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebForm.Web_Enabled.WebCon_Focus:not(.WebError) .WebFrm_Wrapper {
+    border-color: var(--football-primary);
+    box-shadow: 0 0 0 3px rgba(22, 101, 52, .10);
+}
+
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebMsgBoxOneBtn {
+    margin-top: 12px;
+}
+
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebMsgBoxOneBtn .WebButton > .WebCon_Inner {
+    margin: 0 3px;
+}
+
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebMsgBoxOneBtn .WebButton button {
+    min-height: 36px;
+    border: 1px solid var(--football-border);
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: var(--football-primary-dark);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: none;
+    box-shadow: none;
+}
+
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebMsgBoxOneBtn .WebButton:first-child button {
+    background: var(--football-primary);
+    border-color: var(--football-primary);
+    color: #FFFFFF;
+}
+
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebMsgBoxOneBtn .WebButton:first-child.Web_Enabled button:hover,
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebMsgBoxOneBtn .WebButton:first-child.Web_Enabled button:focus-visible {
+    background: var(--football-primary-dark);
+    border-color: var(--football-primary-dark);
+    color: #FFFFFF;
+}
+
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebMsgBoxOneBtn .WebButton:last-child.Web_Enabled button:hover,
+.WebWindow.WebMsgBox:has(.WebForm):has(.WebMsgBoxOneBtn):not(.WebMsgBoxInfo, .WebMsgBoxConfirm, .WebMsgBoxWarning, .WebMsgBoxError) .WebMsgBoxOneBtn .WebButton:last-child.Web_Enabled button:focus-visible {
+    background: var(--football-icon-bg);
+    color: var(--football-primary-dark);
+    border-color: var(--football-border);
+}
+
+
+/* Sprint 4 - Desplegables de nacionalidad */
+
+#OWEBAPP .FootballZoom .WebCombo label {
+    color: var(--football-text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#OWEBAPP .FootballZoom .WebCombo > .WebCon_TopLabel > label {
+    margin-bottom: 6px;
+    padding-left: 2px;
+    text-align: left;
+}
+
+#OWEBAPP .FootballZoom .WebCombo .WebFrm_Wrapper {
+    background-color: var(--football-surface);
+    border: 1px solid var(--football-border);
+    border-radius: 8px;
+    padding: 0;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#OWEBAPP .FootballZoom .WebCombo select {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: var(--df-CtrHeight, 34px);
+    padding: 0 34px 0 12px;
+    border: 0;
+    border-radius: 7px;
+    background-color: transparent;
+    color: var(--football-text);
+    font-family: var(--df-TxtFont);
+    font-size: 14px;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23166534' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px 16px;
+    cursor: pointer;
+}
+
+#OWEBAPP .FootballZoom .WebCombo.Web_Enabled:not(.Web_ReadOnly, .WebError) .WebFrm_Wrapper:focus-within {
+    border-color: var(--football-primary);
+    box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.10);
+}
+
+#OWEBAPP .FootballZoom .WebCombo.Web_Enabled:not(.Web_ReadOnly, .WebError) select:focus-visible {
+    outline: none;
+}
+
+#OWEBAPP .FootballZoom .WebCombo.Web_ReadOnly .WebFrm_Wrapper,
+#OWEBAPP .FootballZoom .WebCombo.Web_Disabled .WebFrm_Wrapper,
+#OWEBAPP .FootballZoom .WebCombo .WebFrm_Wrapper:has(select:disabled) {
+    background-color: #F7FAF8;
+}
+
+#OWEBAPP .FootballZoom .WebCombo.Web_ReadOnly select,
+#OWEBAPP .FootballZoom .WebCombo.Web_Disabled select,
+#OWEBAPP .FootballZoom .WebCombo select:disabled {
+    color: var(--football-text);
+    -webkit-text-fill-color: var(--football-text);
+    opacity: 1;
+    cursor: default;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+#OWEBAPP .FootballZoom .WebCombo.WebError .WebFrm_Wrapper {
+    border-color: #DC2626;
+}
+
+/* Sprint 4 - Botón Despedir */
+
+.FootballDismissButton {
+    --df-BtnBackgroundColor: #FFFFFF;
+    --df-BtnFocusColor: #FEF2F2;
+    --df-BtnTextColor: #B91C1C;
+    --df-BtnBorderStyle: solid;
+    --df-BtnBorderWidth: 1px;
+    --df-BtnBorderColor: #DC2626;
+    --df-BtnBorderRadius: 8px;
+}
+
+.FootballDismissButton > .WebCon_Inner {
+    padding-top: 8px;
+}
+
+.FootballDismissButton button,
+#OWEBAPP .FootballZoom .FootballDismissButton button {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 36px;
+    padding: 6px 12px;
+    border: 1px solid #DC2626 !important;
+    border-radius: 8px;
+    background: #FFFFFF !important;
+    color: #B91C1C !important;
+    font-family: var(--df-TxtFont);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    text-transform: none;
+    box-shadow: none !important;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.FootballDismissButton button:not(:disabled):is(:hover, :focus, :active),
+#OWEBAPP .FootballZoom .FootballDismissButton button:not(:disabled):is(:hover, :focus, :active) {
+    background: #FEF2F2 !important;
+    border-color: #B91C1C !important;
+    color: #991B1B !important;
+    box-shadow: none !important;
+}
+
+.FootballDismissButton button:not(:disabled):focus-visible,
+#OWEBAPP .FootballZoom .FootballDismissButton button:not(:disabled):focus-visible {
+    outline: 2px solid #B91C1C;
+    outline-offset: 2px;
+}
+
+.FootballDismissButton.Web_Disabled button,
+.FootballDismissButton button:disabled,
+#OWEBAPP .FootballZoom .FootballDismissButton.Web_Disabled button,
+#OWEBAPP .FootballZoom .FootballDismissButton button:disabled {
+    background: #F0F4F2 !important;
+    border-color: var(--football-border) !important;
+    color: #64748B !important;
+    box-shadow: none !important;
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+    .FootballDismissButton button,
+    #OWEBAPP .FootballZoom .FootballDismissButton button {
+        forced-color-adjust: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #OWEBAPP .FootballZoom .WebCombo .WebFrm_Wrapper,
+    #OWEBAPP .FootballZoom .FootballDismissButton.WebButton button {
+        transition: none;
+    }
+}
+
+@media (forced-colors: active) {
+    #OWEBAPP .FootballZoom .WebCombo select {
+        appearance: auto;
+        -webkit-appearance: auto;
+        background-image: none;
+    }
+
+    #OWEBAPP .FootballZoom .WebCombo.Web_Enabled:not(.Web_ReadOnly, .WebError) select:focus-visible {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+    }
+}
+
+
+/* Sprint 5 - Listas de posiciones */
+
+#OWEBAPP .FootballZoom .FootballPositionList.WebList > .WebCon_Inner {
+    background: var(--football-surface);
+    border: 1px solid var(--football-border);
+    border-radius: 12px;
+    box-shadow: var(--football-shadow);
+    overflow: hidden;
+}
+
+#OWEBAPP .FootballZoom .FootballPositionList .WebList_BodyWrp {
+    background: var(--football-surface);
+    border-radius: 0 0 12px 12px;
+}
+
+#OWEBAPP .FootballZoom .FootballPositionList .WebList_Head {
+    background: var(--football-icon-bg);
+    color: var(--football-primary-dark);
+    border-bottom: 1px solid var(--football-border);
+    border-radius: 12px 12px 0 0;
+}
+
+#OWEBAPP .FootballZoom .FootballPositionList .WebList_Head .WebList_ColCap {
+    color: var(--football-primary-dark);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 16px;
+}
+
+#OWEBAPP .FootballZoom .FootballPositionList .WebList_Row {
+    background-color: var(--football-surface);
+    border-bottom: 1px solid var(--football-border);
+    border-left: 3px solid transparent;
+}
+
+#OWEBAPP .FootballZoom .FootballPositionList .WebList_Row td {
+    padding: 10px 16px;
+    color: var(--football-text);
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+#OWEBAPP .FootballPositionManager .FootballPositionList .WebList_Row.WebList_Selected {
+    background-color: #DCEEE2;
+    border-left-color: var(--football-primary);
+}
+
+#OWEBAPP .FootballPositionManager .FootballPositionList .WebList_Row.WebList_Selected td {
+    color: var(--football-primary-dark);
+    font-weight: 600;
+}
+
+#OWEBAPP .FootballPositionManager .FootballPositionList .WebList_Row.WebList_Selected:hover {
+    background-color: #CEE4D5;
+}
+
+#OWEBAPP .FootballPositionManager .FootballPositionList .WebList_Row:hover {
+    cursor: grab;
+}
+
+#OWEBAPP .FootballPositionManager .FootballPositionList .WebList_Row:active {
+    cursor: grabbing;
+}
+
+#OWEBAPP .FootballPositionManager .FootballZoomAction.WebButton button {
+    background-color: var(--football-primary);
+    color: #FFFFFF;
+    border: 1px solid var(--football-primary);
+    box-shadow: none;
+    font-size: 14px;
+    text-transform: none;
+}
+
+#OWEBAPP .FootballPositionManager .FootballZoomAction.WebButton.Web_Enabled button:is(:hover, :focus) {
+    background-color: var(--football-primary-dark);
+    border-color: var(--football-primary-dark);
+}
+
+#OWEBAPP .FootballPositionManager .FootballZoomAction.WebButton.Web_Enabled button:focus-visible {
+    outline: 2px solid var(--football-primary);
+    outline-offset: 2px;
+}
+
+#OWEBAPP .FootballPositionManager .FootballZoomAction.WebButton.Web_Disabled button {
+    background: var(--football-background);
+    color: var(--football-text-secondary);
+    border-color: var(--football-border);
+    cursor: default;
+}
+
+@media screen and (max-width: 600px) {
+    #OWEBAPP .FootballZoom .FootballPositionList .WebList_Head .WebList_ColCap,
+    #OWEBAPP .FootballZoom .FootballPositionList .WebList_Row td {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #OWEBAPP .FootballPositionManager .FootballPositionList .WebList_Row,
+    #OWEBAPP .FootballPositionManager .WebButton button {
+        transition: none;
+    }
+}
+
+
+/* Sprint 5 - Ajustes de la ficha y las listas de posiciones */
+
+#OWEBAPP .FootballPositionCard.WebGroup > .WebCon_Inner {
+    margin: 0 0 16px;
+}
+
+#OWEBAPP .FootballPositionCard.WebGroup > .WebCon_Inner > div > .WebContainer {
+    background: var(--football-surface);
+    border: 1px solid var(--football-border);
+    border-radius: var(--football-radius);
+    box-shadow: var(--football-shadow);
+}
+
+#OWEBAPP .FootballZoom .FootballZoomCard.FootballPositionCard.WebGroup > .WebCon_Inner > div > .WebContainer > .WebCon_Sizer > .WebCon_Content {
+    padding: 10px 22px 22px;
+}
+
+#OWEBAPP .FootballPositionCard .FootballPositionTitle > .WebCon_Inner,
+#OWEBAPP .FootballPositionCard .FootballPositionEdit > .WebCon_Inner {
+    padding-top: 0;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+#OWEBAPP .FootballPositionTitle .football-position-title {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    margin: 0;
+    color: var(--football-primary-dark);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+#OWEBAPP .FootballPositionCard .FootballPositionEdit.WebButton button {
+    min-height: 40px;
+    border-radius: 8px;
+    background-color: var(--football-primary);
+    color: #FFFFFF;
+    font-weight: 600;
+    box-shadow: none;
+}
+
+#OWEBAPP .FootballPositionCard .FootballPositionEdit.WebButton.Web_Enabled button:is(:hover, :focus) {
+    background-color: var(--football-primary-dark);
+}
+
+#OWEBAPP .FootballPositionCard .FootballPositionEdit.WebButton.Web_Enabled button:focus-visible {
+    outline: 2px solid var(--football-primary);
+    outline-offset: 2px;
+}
+
+#OWEBAPP .FootballPositionSummary.WebList > .WebCon_Inner {
+    background: var(--football-surface);
+    border: 1px solid var(--football-border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--football-shadow);
+}
+
+#OWEBAPP .FootballPositionSummary.WebList .WebList_Focus {
+    border: 0;
+    box-shadow: none;
+}
+
+#OWEBAPP .FootballPositionSummary.WebList .WebList_Head,
+#OWEBAPP .FootballPositionSummary.WebList .WebList_Head .WebList_HeadWrp {
+    background: var(--football-icon-bg);
+    color: var(--football-primary-dark);
+}
+
+#OWEBAPP .FootballPositionSummary.WebList .WebList_Head {
+    border-bottom: 1px solid var(--football-border);
+    border-radius: 12px 12px 0 0;
+}
+
+#OWEBAPP .FootballPositionSummary.WebList .WebList_Head .WebList_ColCap,
+#OWEBAPP .FootballPositionSummary.WebList.Web_Disabled .WebList_Head .WebList_ColCap {
+    padding: 12px 16px;
+    color: var(--football-primary-dark);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#OWEBAPP .FootballPositionSummary.WebList .WebList_Head .WebList_Sortable {
+    text-decoration: none;
+}
+
+#OWEBAPP .FootballPositionSummary.WebList .WebList_BodyWrp {
+    background: var(--football-surface);
+    border-radius: 0 0 12px 12px;
+    min-height: 40px;
+}
+
+#OWEBAPP .FootballPositionSummary.WebList .WebList_Row:not(.WebList_RowEmpty) {
+    background: var(--football-surface);
+    border-bottom: 1px solid var(--football-border);
+    border-left: 0;
+}
+
+#OWEBAPP .FootballPositionSummary.WebList .WebList_Row:not(.WebList_RowEmpty) td {
+    padding: 10px 16px;
+    color: var(--football-text);
+    font-size: 14px;
+    border: 0;
+    vertical-align: middle;
+}
+
+/* Filas de relleno: conservar la geometria y la zona de destino del arrastre. */
+#OWEBAPP .FootballPositionList.WebList .WebList_Body .WebList_RowEmpty,
+#OWEBAPP .FootballPositionList.WebList .WebList_Body [data-dfrowid="empty"],
+#OWEBAPP .FootballPositionList.WebList .WebList_Body .WebList_RowEmpty td,
+#OWEBAPP .FootballPositionList.WebList .WebList_Body [data-dfrowid="empty"] td {
+    background: var(--football-surface) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    cursor: default;
+}
+
+@media screen and (max-width: 600px) {
+    #OWEBAPP .FootballZoom .FootballZoomCard.FootballPositionCard.WebGroup > .WebCon_Inner > div > .WebContainer > .WebCon_Sizer > .WebCon_Content {
+        padding: 14px 12px;
+    }
+
+    #OWEBAPP .FootballPositionTitle .football-position-title {
+        min-height: 24px;
+        font-size: 16px;
+    }
+
+    #OWEBAPP .FootballPositionSummary.WebList .WebList_Head .WebList_ColCap,
+    #OWEBAPP .FootballPositionSummary.WebList.Web_Disabled .WebList_Head .WebList_ColCap,
+    #OWEBAPP .FootballPositionSummary.WebList .WebList_Row:not(.WebList_RowEmpty) td {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+}
+
+
+/* Sprint 6 - Filtros de búsqueda */
+#OWEBAPP .FootballSelect .FootballFilterCard.WebGroup > .WebCon_Inner {
+    margin: 0 0 16px;
+}
+#OWEBAPP .FootballSelect .FootballFilterCard.WebGroup > .WebCon_Inner > div > .WebContainer {
+    background: var(--football-surface);
+    border: 1px solid var(--football-border);
+    border-radius: var(--football-radius);
+    box-shadow: var(--football-shadow);
+}
+#OWEBAPP .FootballSelect .FootballFilterCard.WebGroup > .WebCon_Inner > div > .WebContainer > .WebCon_Sizer > .WebCon_Content {
+    padding: 48px 18px 16px;
+}
+#OWEBAPP .FootballSelect .FootballFilterCard.WebGroup > .WebCon_Inner > div > .WebGrp_Caption {
+    top: 14px;
+    left: 18px;
+    padding: 0;
+    color: var(--football-primary-dark);
+    font-size: 18px;
+    font-weight: 600;
+}
+#OWEBAPP .FootballFilterCard { --df-CtrHeight: 36px; }
+#OWEBAPP .FootballFilterCard .WebCombo label {
+    color: var(--football-text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#OWEBAPP .FootballFilterCard .WebCombo > .WebCon_TopLabel > label {
+    margin-bottom: 6px;
+    padding-left: 2px;
+    text-align: left;
+}
+
+#OWEBAPP .FootballFilterCard .WebCombo .WebFrm_Wrapper {
+    background-color: var(--football-surface);
+    border: 1px solid var(--football-border);
+    border-radius: 8px;
+    padding: 0;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#OWEBAPP .FootballFilterCard .WebCombo select {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: var(--df-CtrHeight, 34px);
+    padding: 0 34px 0 12px;
+    border: 0;
+    border-radius: 7px;
+    background-color: transparent;
+    color: var(--football-text);
+    font-family: var(--df-TxtFont);
+    font-size: 14px;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23166534' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px 16px;
+    cursor: pointer;
+}
+
+#OWEBAPP .FootballFilterCard .WebCombo.Web_Enabled:not(.Web_ReadOnly, .WebError) .WebFrm_Wrapper:focus-within {
+    border-color: var(--football-primary);
+    box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.10);
+}
+
+#OWEBAPP .FootballFilterCard .WebCombo.Web_Enabled:not(.Web_ReadOnly, .WebError) select:focus-visible {
+    outline: none;
+}
+
+#OWEBAPP .FootballFilterCard .WebCombo.Web_ReadOnly .WebFrm_Wrapper,
+#OWEBAPP .FootballFilterCard .WebCombo.Web_Disabled .WebFrm_Wrapper,
+#OWEBAPP .FootballFilterCard .WebCombo .WebFrm_Wrapper:has(select:disabled) {
+    background-color: #F7FAF8;
+}
+
+#OWEBAPP .FootballFilterCard .WebCombo.Web_ReadOnly select,
+#OWEBAPP .FootballFilterCard .WebCombo.Web_Disabled select,
+#OWEBAPP .FootballFilterCard .WebCombo select:disabled {
+    color: var(--football-text);
+    -webkit-text-fill-color: var(--football-text);
+    opacity: 1;
+    cursor: default;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+#OWEBAPP .FootballFilterCard .WebCombo.WebError .WebFrm_Wrapper {
+    border-color: #DC2626;
+}
+
+
+#OWEBAPP .FootballFilterCard .WebButton > .WebCon_Inner { padding-top: 10px; }
+#OWEBAPP .FootballFilterCard .WebButton button {
+    min-height: 36px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-transform: none;
+}
+#OWEBAPP .FootballFilterCard .FootballFilterClear.WebButton button {
+    background: #FFFFFF;
+    color: var(--football-primary);
+    border: 1px solid var(--football-border);
+    box-shadow: none;
+}
+#OWEBAPP .FootballFilterCard .FootballFilterClear.WebButton.Web_Enabled button:is(:hover, :focus) {
+    background: var(--football-icon-bg);
+    color: var(--football-primary-dark);
+    border-color: var(--football-primary);
+}
+#OWEBAPP .FootballFilterCard .FootballFilterApply.WebButton button {
+    background: var(--football-primary);
+    color: #FFFFFF;
+}
+#OWEBAPP .FootballFilterCard .FootballFilterApply.WebButton.Web_Enabled button:is(:hover, :focus) {
+    background: var(--football-primary-dark);
+}
+@media screen and (max-width: 600px) {
+    #OWEBAPP .FootballSelect .FootballFilterCard.WebGroup > .WebCon_Inner > div > .WebContainer > .WebCon_Sizer > .WebCon_Content { padding: 44px 10px 12px; }
+    #OWEBAPP .FootballSelect .FootballFilterCard.WebGroup > .WebCon_Inner > div > .WebGrp_Caption { left: 12px; font-size: 16px; }
+    #OWEBAPP .FootballFilterCard .WebButton button { font-size: 13px; }
+}
+
+
+/* Sprint 6 - Gestion de documentos */
+.FootballDocuments {
+    background: var(--football-background);
+}
+#OWEBAPP .FootballDocuments .FootballUploadCard.WebGroup > .WebCon_Inner {
+    margin: 0 6px 16px;
+}
+#OWEBAPP .FootballDocuments .FootballUploadCard.WebGroup > .WebCon_Inner > div > .WebContainer {
+    background: var(--football-surface);
+    border: 1px solid var(--football-border);
+    border-radius: var(--football-radius);
+    box-shadow: var(--football-shadow);
+}
+#OWEBAPP .FootballDocuments .FootballUploadCard.WebGroup > .WebCon_Inner > div > .WebContainer > .WebCon_Sizer > .WebCon_Content {
+    padding: 48px 16px 16px;
+}
+#OWEBAPP .FootballDocuments .FootballUploadCard.WebGroup > .WebCon_Inner > div > .WebGrp_Caption {
+    color: var(--football-primary-dark);
+    font-weight: 600;
+    font-size: 18px;
+    left: 16px;
+    top: 14px;
+}
+#OWEBAPP .FootballDocuments .football-drop-zone {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    min-height: 184px;
+    padding: 18px;
+    border: 2px dashed #91B09D;
+    border-radius: 12px;
+    text-align: center;
+    color: var(--football-primary-dark);
+    background: #F7FAF8;
+}
+#OWEBAPP .FootballDocuments .FootballUploadBlack .football-drop-zone {
+    color: #FFFFFF;
+    background: #1E293B;
+    border-color: #94A3B8;
+}
+#OWEBAPP .FootballDocuments .football-drop-zone > span:last-child {
+    font-size: 13px;
+    opacity: .9;
+}
+#OWEBAPP .FootballDocuments .FootballUploadBlack .football-icon {
+    background: rgba(255,255,255,.15);
+}
+#OWEBAPP .FootballDocuments .FootballUploadBlack .football-icon::before {
+    background: #FFFFFF;
+}
+.icon-documents::before {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8'/%3E%3C/svg%3E");
+}
+#OWEBAPP .FootballDocuments .FootballUploadStatus .WebLabel_content {
+    color: var(--football-text-secondary);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+#OWEBAPP .FootballDocuments .FootballUploadButton button {
+    min-height: 40px;
+    border-radius: 8px;
+    font-weight: 600;
+    background: var(--football-primary);
+    color: #FFFFFF;
+}
+@media screen and (max-width: 600px) {
+    #OWEBAPP .FootballDocuments .FootballUploadCard.WebGroup > .WebCon_Inner {
+        margin: 0 0 12px;
+    }
+    #OWEBAPP .FootballDocuments .football-drop-zone { min-height: 145px; }
+}

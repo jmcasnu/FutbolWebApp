@@ -1,149 +1,156 @@
 ﻿Use cWebView.pkg
 Use cWebForm.pkg
 Use cWebButton.pkg
-Use cWebPanel.pkg
 Use cWebLabel.pkg
 Use cWebSpacer.pkg
-Use cWebImage.pkg
+Use cWebHtmlBox.pkg
+Use cWebGroup.pkg
 
 Object oLogin is a cWebView
     Set piMinWidth to 250
-    Set piMaxWidth to 420
+    Set piMaxWidth to 460
     Set pbLoginModeEnforced to False
     Set piColumnCount to 12
-    Set psCSSClass to "LoginView"
+    Set psCSSClass to "LoginView FootballLogin"
     Set pbServerOnSubmit to True
-    
+    Set psCaption to "Iniciar sesión"
+    Set pbShowCaption to False
+
     Set psStateViewName to "Login"
-    Set pbStateReplace to True  // Always replace the state so the login never becomes its own history item
-    
+    // Sustituye el estado para que el inicio de sesión no genere una entrada propia en el historial.
+    Set pbStateReplace to True
+
+    // Conserva el estado anterior para redirigir al usuario tras autenticarse.
     { WebProperty=Server }
-    Property String psPrevStateHash ""  // Remember the state hash that the user navigated too so we can redirect after login
-    
+    Property String psPrevStateHash ""
+
     Delegate Set phoLoginView to Self
-    
+
     Object oTopSpacer is a cWebSpacer
         Set pbFillHeight to True
         Set piColumnSpan to 12
     End_Object
-    
-    Object oWarning is a cWebLabel
-        Set pbVisible to False
-        Set psCaption to "Invalid User ID or password. \n\rHint: 'admin' & 'admin'."
-        Set peAlign to alignCenter
+
+    Object oLoginCard is a cWebGroup
+        Set piColumnCount to 12
         Set piColumnSpan to 12
-        Set psCSSClass to "LoginWarning"
+        Set pbShowCaption to False
+        Set pbShowBorder to True
+        Set psCSSClass to "FootballLoginCard"
+
+        Object oLoginHeader is a cWebHtmlBox
+            Set piColumnSpan to 12
+            Set pbShowLabel to False
+            Set psHtml to '<div class="football-login-brand"><span class="football-icon icon-positions" aria-hidden="true"></span><h1>FutbolWebApp</h1><p>Sistema de gestión futbolística</p></div><div class="football-login-intro"><h2>Iniciar sesión</h2><p>Introduce tus credenciales para acceder.</p></div>'
+        End_Object
+
+        Object oLoginName is a cWebForm
+            Set psLabel to "Usuario"
+            Set peLabelPosition to lpTop
+            Set peLabelAlign to alignLeft
+            Set piMaxLength to 20
+            Set pbShowLabel to True
+            Set psPlaceHolder to "Introduce tu usuario"
+            Set piColumnSpan to 12
+            Set psAutoComplete to "username"
+        End_Object
+
+        Object oPassword is a cWebForm
+            Set psLabel to "Contraseña"
+            Set pbPassword to True
+            Set peLabelAlign to alignLeft
+            Set piMaxLength to 20
+            Set peLabelPosition to lpTop
+            Set pbShowLabel to True
+            Set psPlaceHolder to "Introduce tu contraseña"
+            Set piColumnSpan to 12
+            Set psAutoComplete to "current-password"
+        End_Object
+
+        Object oWarning is a cWebLabel
+            Set pbRender to False
+            Set psCaption to "El usuario o la contraseña no son correctos."
+            Set peAlign to alignCenter
+            Set piColumnSpan to 12
+            Set psCSSClass to "LoginWarning"
+        End_Object
+
+        Object oWebSpacer1 is a cWebSpacer
+            Set piColumnSpan to 12
+            Set piHeight to 10
+        End_Object
+
+        Object oLoginButton is a cWebButton
+            Set pbShowLabel to False
+            Set psCaption to "Iniciar sesión"
+            Set pbServerOnClick to True
+            Set piColumnSpan to 12
+
+            Procedure OnClick
+                Send DoLogin
+            End_Procedure
+        End_Object
     End_Object
-    
-    Object oLogo is a cWebImage
-        Set piColumnSpan to 10
-        Set psUrl to "images/DF_Logo_Retina.png"
-        Set pePosition to wiFit
-        Set piColumnIndex to 1
-        Set piHeight to 160
-        
-        WebSetResponsive piHeight rmMobile to 100  // Best for small smart phones
-    End_Object
-    
-    Object oLoginName is a cWebForm
-        Set psLabel to "User ID:"
-        Set peLabelPosition to lpTop
-        Set piMaxLength to 20
-        Set piColumnIndex to 1
-        Set pbShowLabel to False
-        Set psPlaceHolder to "loginname"
-        Set piColumnSpan to 10
-        Set psAutoComplete to "username"
-    End_Object
-    
-    Object oPassword is a cWebForm
-        Set psLabel to "Password:"
-        Set pbPassword to True
-        Set peLabelAlign to alignLeft
-        Set piMaxLength to 20
-        Set peLabelPosition to lpTop
-        Set pbShowLabel to False
-        Set psPlaceHolder to "password"
-        Set piColumnSpan to 10
-        Set piColumnIndex to 1
-        Set psAutoComplete to "current-password"
-    End_Object
-    
-    Object oWebSpacer1 is a cWebSpacer
+
+    Object oLoginFooter is a cWebHtmlBox
         Set piColumnSpan to 12
-        Set piHeight to 10
-    End_Object
-    
-    Object oLoginButton is a cWebButton
         Set pbShowLabel to False
-        Set psCaption to "sign in"
-        Set pbServerOnClick to True
-        Set piColumnSpan to 10
-        Set piColumnIndex to 1
-        
-        Procedure OnClick
-            Send DoLogin
-        End_Procedure
+        Set psHtml to '<div class="football-login-footer">FutbolWebApp · DataFlex 2025</div>'
     End_Object
-    
+
     Object oBottomSpacer is a cWebSpacer
         Set pbFillHeight to True
         Set piColumnSpan to 12
     End_Object
-    
+
     Procedure DoLogin
         String sLoginName sPassword sPrevStateHash
         Boolean bResult
-        
+
         WebGet psValue of oLoginName to sLoginName
         WebGet psValue of oPassword to sPassword
-        
+
         Get UserLogin of ghoWebSessionManager sLoginName sPassword to bResult
-        
+
         If (bResult) Begin
             Send Hide of oLogin
             Send ShowHeader of ghoWebApp
             WebSet psCSSClass of ghoWebApp to ""
-            
+
             WebGet psPrevStateHash to sPrevStateHash
             Send NavigateToStateHash of ghoWebApp sPrevStateHash True
-            
-            // clear the login values. we don't want to return the login id & password as synchronized properties....
+
+            // Limpia las credenciales para evitar que se devuelvan como propiedades sincronizadas.
             WebSet psValue of oLoginName to ""
-            WebSet psValue of oPassword  to ""
-            WebSet pbVisible of oWarning to False
+            WebSet psValue of oPassword to ""
+            WebSet pbRender of oWarning to False
         End
         Else Begin
-            WebSet pbVisible of oWarning to True
+            WebSet pbRender of oWarning to True
         End
     End_Procedure
-    
+
     Procedure OnSubmit
         Send DoLogin
     End_Procedure
-    
+
     Procedure OnLoad
         String sPrevStateHash sView
-        
+
         Forward Send OnLoad
-        
-        //  Store the current state so we can go back to that later (only if it points to a different view)
+
+        // Guarda el estado actual si corresponde a una vista distinta de la de inicio de sesión.
         Get StateHash of ghoWebApp to sPrevStateHash
         Send ParseViewStateHash sPrevStateHash (&sView)
         If (Lowercase(sView) <> Lowercase(psStateViewName(Self))) Begin
             WebSet psPrevStateHash to sPrevStateHash
         End
-        
     End_Procedure
-    
+
     Procedure OnBeforeShow
-        //  Hide header & apply nice background style
+        // Oculta la cabecera y aplica el fondo de la pantalla de inicio de sesión.
         Send HideHeader to ghoWebApp
         WebSet psCSSClass of ghoWebApp to "LoginBackground"
     End_Procedure
-    
+
 End_Object
-
-
-
-

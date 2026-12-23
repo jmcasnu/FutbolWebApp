@@ -1,20 +1,21 @@
-﻿
-Use cWebView.pkg
+﻿Use cWebView.pkg
 Use cWebList.pkg
 Use cWebMenuGroup.pkg
 Use cWebMenuItem.pkg
 Use cWebColumnButton.pkg
 Use cWebColumn.pkg
+Use cWebHtmlBox.pkg
 
 Use cligaDataDictionary.dd
 
 Object oSelectLiga is a cWebView
-    Set psCaption to "Vista de selección de ligas"
+    Set psCaption to "Ligas"
     Set peWebViewStyle to wvsDrilldown
     Set peViewType to vtSelect
     Set piColumnCount to 12
     Set pbShowCaption to False
-    Set piMaxWidth to 1024
+    Set piMaxWidth to 1100
+    Set psCSSClass to "FootballSelect"
 
     Object oliga_DD is a cligaDataDictionary
     End_Object
@@ -22,30 +23,56 @@ Object oSelectLiga is a cWebView
     Set Main_DD to oliga_DD
     Set Server to oliga_DD
 
+    Object oSelectHeader is a cWebHtmlBox
+        Set piColumnSpan to 12
+        Set pbShowLabel to False
+
+        Set psHtml to '<div class="football-view-header"><div><h1>Ligas</h1><p>Consulta y gestiona las ligas registradas.</p></div><span class="football-icon icon-leagues"></span></div>'
+    End_Object
+
     Object oList is a cWebList
         Set piColumnSpan to 0
-        Set psCSSClass to "MobileList"
         Set pbServerOnRowClick to True
-        Set pbFillHeight to True
-        Set pbShowHeader to False
+        Set pbFillHeight to False
+        Set pbScroll to False
+        Set pbShowHeader to True
         Set piSortColumn to 0
 
         WebRegisterPath ntNavigateForward oZoomLiga
 
         Object oligaNombre is a cWebColumn
             Entry_Item liga.Nombre
-            Set psCaption to "liga.Nombre"
-            Set piWidth to 1000
+            Set psCaption to "Nombre"
+            Set piWidth to 35
+        End_Object
+
+        Object oligaPais is a cWebColumn
+            Entry_Item liga.Pais
+            Set psCaption to "País"
+            Set piWidth to 25
+        End_Object
+
+        Object oligaEquipos is a cWebColumn
+            Entry_Item liga.Equipos
+            Set psCaption to "Equipos"
+            Set piWidth to 20
+            Set peAlign to alignCenter
+        End_Object
+
+        Object oligaEquiposMax is a cWebColumn
+            Entry_Item liga.EquiposMax
+            Set psCaption to "Máximo de equipos"
+            Set piWidth to 20
+            Set peAlign to alignCenter
         End_Object
 
         Object oDetailButton is a cWebColumnButton
-            Set psCaption to "btn"
-            Set piWidth to 45
+            Set psCaption to ""
+            Set piWidth to 60
             Set pbFixedWidth to True
             Set pbResizable to False
-            Set piListRowSpan to 3
-            Set psBtnCssClass to "WebButtonIcon WebIcon_Info"
-            Set peAlign to alignRight
+            Set psBtnCssClass to "WebButtonIcon WebIcon_Next"
+Set peAlign to alignCenter
 
             WebRegisterPath ntNavigateForward oZoomLiga
 
@@ -57,29 +84,6 @@ Object oSelectLiga is a cWebView
                 Move True to NavigateData.bReadOnly
             End_Procedure
 
-        End_Object
-
-        Object oligaPais is a cWebColumn
-            Entry_Item liga.Pais
-            Set psCaption to "liga.Pais"
-            Set piWidth to 500
-            Set pbNewLine to True
-            Set psCSSClass to "RowDetail"
-        End_Object
-
-        Object oligaEquipos is a cWebColumn
-            Entry_Item liga.Equipos
-            Set psCaption to "liga.Equipos"
-            Set piWidth to 100
-            Set pbNewLine to True
-            Set psCSSClass to "RowDetail"
-        End_Object
-
-        Object oligaEquiposMax is a cWebColumn
-            Entry_Item liga.EquiposMax
-            Set psCaption to "liga.EquiposMax"
-            Set piWidth to 100
-            Set psCSSClass to "RowDetail"
         End_Object
 
         Procedure OnRowClick String sRowId
@@ -113,19 +117,22 @@ Object oSelectLiga is a cWebView
 
     Object oActionGroup is a cWebMenuGroup
 
-        Object oSearch is a cWebMenuItem
-            Set psCSSClass to "WebPromptMenuItem"
-            Set psCaption to "Search"
+       Object oSearch is a cWebMenuItem
+    Set psCSSClass to "WebPromptMenuItem"
+    Set psCaption to "Buscar"
+    Set psToolTip to "Buscar registro"
+    Set peActionDisplay to adActionBar
 
-            Procedure OnClick
-                Send Search of oList
-            End_Procedure
-
-        End_Object
+    Procedure OnClick
+        Send Search of oList
+    End_Procedure
+End_Object
 
         Object oNewButton is a cWebMenuItem
-            Set psCSSClass to "WebClearMenuItem"
-            Set psCaption to "New"
+    Set psCSSClass to "WebClearMenuItem FootballActionNew"
+    Set psCaption to "Nuevo"
+    Set psToolTip to "Crear nuevo registro"
+    Set peActionDisplay to adActionBar
 
             WebRegisterPath ntNavigateForward oZoomLiga
 

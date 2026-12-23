@@ -1,20 +1,21 @@
-﻿
-Use cWebView.pkg
+﻿Use cWebView.pkg
 Use cWebList.pkg
 Use cWebMenuGroup.pkg
 Use cWebMenuItem.pkg
 Use cWebColumnButton.pkg
 Use cWebColumn.pkg
+Use cWebHtmlBox.pkg
 
 Use cposicionDataDictionary.dd
 
 Object oSelectPosicion is a cWebView
-    Set psCaption to "Vista de selección de posiciones"
+    Set psCaption to "Posiciones"
     Set peWebViewStyle to wvsDrilldown
     Set peViewType to vtSelect
     Set piColumnCount to 12
     Set pbShowCaption to False
-    Set piMaxWidth to 1024
+    Set piMaxWidth to 1100
+    Set psCSSClass to "FootballSelect"
 
     Object oposicion_DD is a cposicionDataDictionary
     End_Object
@@ -22,30 +23,36 @@ Object oSelectPosicion is a cWebView
     Set Main_DD to oposicion_DD
     Set Server to oposicion_DD
 
+    Object oSelectHeader is a cWebHtmlBox
+        Set piColumnSpan to 12
+        Set pbShowLabel to False
+
+        Set psHtml to '<div class="football-view-header"><div><h1>Posiciones</h1><p>Consulta y gestiona las posiciones de juego registradas.</p></div><span class="football-icon icon-positions"></span></div>'
+    End_Object
+
     Object oList is a cWebList
         Set piColumnSpan to 0
-        Set psCSSClass to "MobileList"
         Set pbServerOnRowClick to True
-        Set pbFillHeight to True
-        Set pbShowHeader to False
+        Set pbFillHeight to False
+        Set pbScroll to False
+        Set pbShowHeader to True
         Set piSortColumn to 0
 
         WebRegisterPath ntNavigateForward oZoomPosicion
 
         Object oposicionNombre is a cWebColumn
             Entry_Item posicion.Nombre
-            Set psCaption to "posicion.Nombre"
-            Set piWidth to 500
+            Set psCaption to "Nombre"
+            Set piWidth to 100
         End_Object
 
         Object oDetailButton is a cWebColumnButton
-            Set psCaption to "btn"
-            Set piWidth to 45
+            Set psCaption to ""
+            Set piWidth to 60
             Set pbFixedWidth to True
             Set pbResizable to False
-            Set piListRowSpan to 1
-            Set psBtnCssClass to "WebButtonIcon WebIcon_Info"
-            Set peAlign to alignRight
+            Set psBtnCssClass to "WebButtonIcon WebIcon_Next"
+            Set peAlign to alignCenter
 
             WebRegisterPath ntNavigateForward oZoomPosicion
 
@@ -91,18 +98,21 @@ Object oSelectPosicion is a cWebView
     Object oActionGroup is a cWebMenuGroup
 
         Object oSearch is a cWebMenuItem
-            Set psCSSClass to "WebPromptMenuItem"
-            Set psCaption to "Search"
+    Set psCSSClass to "WebPromptMenuItem"
+    Set psCaption to "Buscar"
+    Set psToolTip to "Buscar registro"
+    Set peActionDisplay to adActionBar
 
-            Procedure OnClick
-                Send Search of oList
-            End_Procedure
-
-        End_Object
+    Procedure OnClick
+        Send Search of oList
+    End_Procedure
+End_Object
 
         Object oNewButton is a cWebMenuItem
-            Set psCSSClass to "WebClearMenuItem"
-            Set psCaption to "New"
+    Set psCSSClass to "WebClearMenuItem FootballActionNew"
+    Set psCaption to "Nuevo"
+    Set psToolTip to "Crear nuevo registro"
+    Set peActionDisplay to adActionBar
 
             WebRegisterPath ntNavigateForward oZoomPosicion
 
