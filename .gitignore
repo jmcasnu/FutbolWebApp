@@ -48,3 +48,9 @@ Data/WebAppUser.*
 Data/webappuser.*
 Data/WebAppSession.*
 Data/webappsession.*
+
+# Archivos subidos por los usuarios
+Data/Uploads/
+
+# Clave local de cifrado de la aplicacion web
+AppSrc/WebAppEncryptionKey.inc

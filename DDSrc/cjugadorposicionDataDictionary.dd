@@ -18,6 +18,14 @@ Class cjugadorposicionDataDictionary is a DataDictionary
         Set Foreign_Field_Option DD_INDEXFIELD DD_NOPUT to True
         Set Foreign_Field_Option DD_DEFAULT DD_DISPLAYONLY to True
 
+    // Proteccion de la clave primaria
+Set Protect_Key_State to True
+Set Key_Field_State Field jugadorposicion.ID to True
+
+// Relaciones obligatorias
+Set ParentNullAllowed jugador.File_Number to False
+Set ParentNullAllowed posicion.File_Number to False
+
     End_Procedure
 
 End_Class

@@ -1,0 +1,228 @@
+﻿Use cWebView.pkg
+Use cWebHtmlBox.pkg
+Use cWebLabel.pkg
+Use cWebGroup.pkg
+Use cWebFileUploadButton.pkg
+Use cWebDragDropFileHelper.pkg
+Use WinUUID.pkg
+
+Object oSubirFiles is a cWebView
+    Set psCaption to "Documentos"
+    Set peWebViewStyle to wvsDrilldown
+    Set peViewType to vtUndefined
+    Set piColumnCount to 12
+    WebSetResponsive piColumnCount rmMobile to 4
+    Set pbShowCaption to False
+    Set piMaxWidth to 1100
+    Set psCSSClass to "FootballDocuments"
+
+    Object oCabeceraDocumentos is a cWebHtmlBox
+        Set piColumnSpan to 12
+        WebSetResponsive piColumnSpan rmMobile to 4
+        Set pbShowLabel to False
+        Set psHtml to '<div class="football-view-header"><div><h1>Gestión de documentos</h1><p>Sube y clasifica archivos PDF.</p></div><span class="football-icon icon-documents"></span></div>'
+    End_Object
+
+    Object oEstadoSubida is a cWebLabel
+        Set psCaption to "Solo se admiten archivos PDF de hasta 10 MB por archivo."
+        Set psCSSClass to "FootballUploadStatus"
+        Set piColumnSpan to 12
+        WebSetResponsive piColumnSpan rmMobile to 4
+        Set pbShowLabel to False
+        Set peWordBreak to wbWrap
+        Set piMinHeight to 38
+        WebSetResponsive piMinHeight rmMobile to 64
+    End_Object
+
+    // Ruta y validacion previa
+    Function RutaCarpeta String sDestino Returns String
+        String sRoot
+        If (sDestino <> "blanco" and sDestino <> "negro") Function_Return ""
+        Get UploadFolder of ghoWebApp True to sRoot
+        If (sRoot = "") Function_Return ""
+        If (Right(sRoot, 1) <> "\") Move (sRoot + "\") to sRoot
+        Function_Return (sRoot + sDestino + "\")
+    End_Function
+
+    Procedure InformarSubida String sMensaje Boolean bRechazado
+        WebSet psCaption of oEstadoSubida to sMensaje
+        If (bRechazado) Begin
+            Send ShowInfoBox of ghoWebApp sMensaje "Archivo rechazado"
+        End
+    End_Procedure
+
+    Function PrepararSubida String sFileName BigInt iBytes String sDestino Returns String
+        String sCarpeta sUUID
+        If (Lowercase(Right(sFileName, 4)) <> ".pdf") Begin
+            Send InformarSubida "Solo se permiten archivos con extension PDF." True
+            Function_Return ""
+        End
+        If (iBytes <= 0 or iBytes > 10000000) Begin
+            Send InformarSubida "El archivo debe tener un tamaño mayor que 0 y no superar 10 MB." True
+            Function_Return ""
+        End
+        Get RutaCarpeta sDestino to sCarpeta
+        If (sCarpeta = "") Begin
+            Send InformarSubida "No se ha podido determinar la carpeta de destino." True
+            Function_Return ""
+        End
+        // El nombre se genera en el servidor, no se usa el nombre del cliente como ruta.
+        Move (RandomHexUUID()) to sUUID
+        Send InformarSubida ("Recibiendo " + sFileName + " en la carpeta " + sDestino + "...") False
+        Function_Return (sCarpeta + sUUID + ".tmp")
+    End_Function
+
+    // Comprobacion del contenido y del tamano real
+    Function EsPDF String sLocalPath Returns Boolean
+        Integer iCanal
+        BigInt iTamano
+        String sFirma
+        Boolean bExiste bValido
+        Move False to bValido
+        File_Exist sLocalPath bExiste
+        If (not(bExiste)) Function_Return False
+        Get Seq_New_Channel to iCanal
+        If (iCanal = DF_SEQ_CHANNEL_NOT_AVAILABLE) Function_Return False
+        Direct_Input Channel iCanal ("binary:" + sLocalPath)
+        If (not(SeqEOF)) Begin
+            Get_Channel_Size iCanal to iTamano
+            If (iTamano >= 5 and iTamano <= 10000000) Begin
+                Read_Block Channel iCanal sFirma 5
+                Move (sFirma = "%PDF-") to bValido
+            End
+        End
+        Close_Input Channel iCanal
+        Send Seq_Release_Channel iCanal
+        Function_Return bValido
+    End_Function
+
+    Procedure FinalizarSubida String sFileName String sLocalPath
+        String sBlanco sNegro sCarpeta sDestino sTemporal sNombreFinal sFinal
+        Boolean bValido bExiste bTemporal
+        Get RutaCarpeta "blanco" to sBlanco
+        Get RutaCarpeta "negro" to sNegro
+        If (sBlanco <> "" and Lowercase(Left(sLocalPath, Length(sBlanco))) = Lowercase(sBlanco)) Begin
+            Move sBlanco to sCarpeta
+            Move "blanco" to sDestino
+        End
+        Else If (sNegro <> "" and Lowercase(Left(sLocalPath, Length(sNegro))) = Lowercase(sNegro)) Begin
+            Move sNegro to sCarpeta
+            Move "negro" to sDestino
+        End
+        Else Begin
+            Send InformarSubida "La ruta de subida no esta autorizada." True
+            Procedure_Return
+        End
+        Move (Right(sLocalPath, Length(sLocalPath) - Length(sCarpeta))) to sTemporal
+        If (Length(sTemporal) <= 4 or Right(sTemporal, 4) <> ".tmp" or Pos("\", sTemporal) > 0 or Pos("/", sTemporal) > 0 or Pos(":", sTemporal) > 0 or Pos("..", sTemporal) > 0) Begin
+            Send InformarSubida "Nombre temporal no valido." True
+            Procedure_Return
+        End
+        File_Exist sLocalPath bExiste
+        If (not(bExiste)) Begin
+            Send InformarSubida "La subida ha terminado, pero el archivo temporal no existe en el destino." True
+            Procedure_Return
+        End
+        Get EsPDF sLocalPath to bValido
+        If (not(bValido)) Begin
+            EraseFile sLocalPath
+            Send InformarSubida "El contenido no corresponde a un PDF o supera el tamaño permitido." True
+            Procedure_Return
+        End
+        Move (Left(sTemporal, Length(sTemporal) - 4) + ".pdf") to sNombreFinal
+        Move (sCarpeta + sNombreFinal) to sFinal
+        File_Exist sFinal bExiste
+        If (bExiste) Begin
+            EraseFile sLocalPath
+            Send InformarSubida "Ya existe un archivo con ese identificador. Intentalo de nuevo." True
+            Procedure_Return
+        End
+        // RenameFile recibe solo el nuevo nombre, sin ruta.
+        RenameFile sLocalPath to sNombreFinal
+        File_Exist sFinal bExiste
+        File_Exist sLocalPath bTemporal
+        If (not(bExiste) or bTemporal) Begin
+            Send InformarSubida "No se ha podido finalizar el almacenamiento del archivo." True
+            Procedure_Return
+        End
+        Send InformarSubida ("PDF guardado en la carpeta " + sDestino + ": " + sNombreFinal) False
+    End_Procedure
+
+    Object oGrupoBlanco is a cWebGroup
+        Set psCaption to "Carpeta blanco"
+        Set psCSSClass to "FootballUploadCard FootballUploadWhite"
+        Set piColumnCount to 6
+        Set piColumnSpan to 6
+        Set piColumnIndex to 0
+        WebSetResponsive piColumnCount rmMobile to 4
+        WebSetResponsive piColumnSpan rmMobile to 4
+
+        Object oZonaBlanco is a cWebHtmlBox
+            Set piColumnSpan to 6
+            WebSetResponsive piColumnSpan rmMobile to 4
+            Set pbShowLabel to False
+            Set psHtml to '<div class="football-drop-zone"><span class="football-icon icon-documents"></span><strong>Arrastra aquí tus PDF</strong><span>Carpeta blanco · Máximo 10 MB</span></div>'
+        End_Object
+    End_Object
+
+    Object oGrupoNegro is a cWebGroup
+        Set psCaption to "Carpeta negro"
+        Set psCSSClass to "FootballUploadCard FootballUploadBlack"
+        Set piColumnCount to 6
+        Set piColumnSpan to 6
+        Set piColumnIndex to 6
+        WebSetResponsive piColumnCount rmMobile to 4
+        WebSetResponsive piColumnSpan rmMobile to 4
+        WebSetResponsive piColumnIndex rmMobile to 0
+
+        Object oZonaNegro is a cWebHtmlBox
+            Set piColumnSpan to 6
+            WebSetResponsive piColumnSpan rmMobile to 4
+            Set pbShowLabel to False
+            Set psHtml to '<div class="football-drop-zone"><span class="football-icon icon-documents"></span><strong>Arrastra aquí tus PDF</strong><span>Carpeta negro · Máximo 10 MB</span></div>'
+        End_Object
+    End_Object
+
+    Object oSubirPDF is a cWebFileUploadButton
+        Set psCaption to "Seleccionar PDF para blanco"
+        Set psCSSClass to "FootballUploadButton"
+        Set piColumnSpan to 6
+        Set piColumnIndex to 0
+        WebSetResponsive piColumnSpan rmMobile to 4
+        Set pbMultiFile to True
+        Set pbServerOnUploadFinished to True
+        Set psAccept to ".pdf,application/pdf"
+
+        Function OnFileUpload String sFileName BigInt iBytes String sMime Returns String
+            String sPath
+            Get PrepararSubida of oSubirFiles sFileName iBytes "blanco" to sPath
+            Function_Return sPath
+        End_Function
+
+        Procedure OnFileFinished String sFileName String sLocalPath
+            Forward Send OnFileFinished sFileName sLocalPath
+            Send FinalizarSubida of oSubirFiles sFileName sLocalPath
+        End_Procedure
+    End_Object
+
+    Object oArrastrarPDF is a cWebDragDropFileHelper
+        Set pbMultiFile to True
+        Set pbServerOnUploadFinished to True
+        Send RegisterDropTarget oGrupoBlanco C_WebDropOnControl
+        Send RegisterDropTarget oGrupoNegro C_WebDropOnControl
+
+        Function OnFileDrop String sFileName BigInt iBytes String sMime Handle hoDropTarget WebDropPosition eDropPosition Returns String
+            String sPath sDestino
+            If (hoDropTarget = oGrupoBlanco) Move "blanco" to sDestino
+            Else If (hoDropTarget = oGrupoNegro) Move "negro" to sDestino
+            Else Function_Return ""
+            Get PrepararSubida of oSubirFiles sFileName iBytes sDestino to sPath
+            Function_Return sPath
+        End_Function
+
+        Procedure OnFileFinished String sFileName String sLocalPath
+            Forward Send OnFileFinished sFileName sLocalPath
+            Send FinalizarSubida of oSubirFiles sFileName sLocalPath
+        End_Procedure
+    End_Object
+End_Object

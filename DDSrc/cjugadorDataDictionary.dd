@@ -1,14 +1,25 @@
-﻿Use DataDict.pkg
+﻿
+Use DataDict.pkg
+Use cli.pkg
+Use DDValtbl.pkg
 
 Open jugador
 Open jugadorposicion
 Open equipo
 
+Object oJugadorNacionalidadVT is a CodeValidationTable
+    Set Type_Value to "NACION"
+    Set Allow_Blank_State to True
+    Set Validate_State to True
+End_Object
+
 Class cjugadorDataDictionary is a DataDictionary
-    
+
     Procedure Construct_Object
         Forward Send Construct_Object
         Set Main_File to jugador.File_Number
+
+        Set ParentNullAllowed equipo.File_Number to True
 
         Set Add_Server_File to equipo.File_Number
 
@@ -19,6 +30,30 @@ Class cjugadorDataDictionary is a DataDictionary
         Set Foreign_Field_Option DD_INDEXFIELD DD_NOPUT to True
         Set Foreign_Field_Option DD_DEFAULT DD_DISPLAYONLY to True
 
+        // Proteccion de la clave primaria
+        Set Protect_Key_State to True
+        Set Key_Field_State Field jugador.ID to True
+
+        // Proteccion de campos tras el alta
+        Set Field_Option Field jugador.Nombre DD_COMMIT to True
+        Set Field_Option Field jugador.Apellido DD_COMMIT to True
+
+        // Campos obligatorios
+        Set Field_Option Field jugador.Nombre DD_REQUIRED to True
+        Set Field_Option Field jugador.Apellido DD_REQUIRED to True
+
+    // Validacion de nacionalidad
+Set Field_Value_Table Field jugador.Nacionalidad to oJugadorNacionalidadVT
+
     End_Procedure
+
+    // Gestion de jugadores sin equipo
+Procedure Attach_Main_File
+    Forward Send Attach_Main_File
+
+    If (Operation_Mode = Mode_Saving) Begin
+        Set_Attribute DF_FIELD_IS_NULL of jugador.File_Number 5 to (jugador.EquipoID = 0)
+    End
+End_Procedure
 
 End_Class

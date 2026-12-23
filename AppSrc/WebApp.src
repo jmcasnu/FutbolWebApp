@@ -2,6 +2,7 @@
 Use cConnection.pkg
 Use cWebMenuItem.pkg
 
+
 Object oApplication is a cApplication
     Object oConnection is a cConnection
         Use LoginEncryption.pkg
@@ -10,13 +11,14 @@ End_Object
 
 Object oWebApp is a cWebApp
     Set psTheme to "Df_Material"
+    Set psApplicationTitle to "FutbolWebApp"
     Set peAlignView to alignCenter
     
     // It is important to set this so that all views will default
     // to drill down style views.
     Set peApplicationStyle to wvsDrillDown   
     Set peApplicationStateMode to asmHistoryAndUrls 
-    Set psEncryptPassword to "u)*(rVYx7DAm$NhthicC\1MJ0nm(4}{x9Vur&Kf#"
+   Use WebAppEncryptionKey.inc
 
     Object oViewStack is a cWebViewStack
     End_Object
@@ -38,10 +40,14 @@ Object oWebApp is a cWebApp
             Set piWidth to 50
             
             Object oMenuButton is a cWebMenuButton
-                Set piMenuHeight to 500
+    Set piMenuHeight to 0
+    Set piMenuWidth to 300
+    Set pbMenuShowCaption to True
+    Set psMenuRootCaption to "Menú principal"
+    Set psMenuCSSClass to "FootballMenu"
 
                 Object oDashboard_itm is a cWebMenuItem
-                    Set psCaption to C_$Dashboard
+                    Set psCaption to "Inicio"
                     
                     WebRegisterPath ntNavigateBegin oDashboard
 
@@ -51,10 +57,10 @@ Object oWebApp is a cWebApp
                 End_Object
 
                 Object oViewMenu is a cWebMenuItem
-                    Set psCaption to C_$View
+                    Set psCaption to "Gestión deportiva"
 
                     Object oVistadeseleccindeentrenadoresItem1 is a cWebMenuItem
-                        Set psCaption to "Vista de selección de entrenadores"
+                        Set psCaption to "Entrenadores"
 
                         WebRegisterPath ntNavigateBegin oSelectEntrenador
 
@@ -65,7 +71,7 @@ Object oWebApp is a cWebApp
                     End_Object
 
                     Object oVistadeseleccindejugadoresItem1 is a cWebMenuItem
-                        Set psCaption to "Vista de selección de jugadores"
+                        Set psCaption to "Jugadores"
 
                         WebRegisterPath ntNavigateBegin oSelectJugador
 
@@ -76,7 +82,7 @@ Object oWebApp is a cWebApp
                     End_Object
 
                     Object oVistadeseleccindeposicionesItem1 is a cWebMenuItem
-                        Set psCaption to "Vista de selección de posiciones"
+                        Set psCaption to "Posiciones"
 
                         WebRegisterPath ntNavigateBegin oSelectPosicion
 
@@ -87,7 +93,7 @@ Object oWebApp is a cWebApp
                     End_Object
 
                     Object oVistadeseleccindeequiposItem1 is a cWebMenuItem
-                        Set psCaption to "Vista de selección de equipos"
+                        Set psCaption to "Equipos"
 
                         WebRegisterPath ntNavigateBegin oSelectEquipo
 
@@ -98,7 +104,7 @@ Object oWebApp is a cWebApp
                     End_Object
 
                     Object oVistadeseleccindeligasItem1 is a cWebMenuItem
-                        Set psCaption to "Vista de selección de ligas"
+                        Set psCaption to "Ligas"
 
                         WebRegisterPath ntNavigateBegin oSelectLiga
 
@@ -109,8 +115,19 @@ Object oWebApp is a cWebApp
                     End_Object
                 End_Object
 
+                Object oDocumentos_itm is a cWebMenuItem
+    Set psCaption to "Documentos"
+
+    WebRegisterPath ntNavigateBegin oSubirFiles
+
+    Procedure OnClick
+        Forward Send OnClick
+        Send NavigatePath
+    End_Procedure
+End_Object
+
                 Object oSignOut_itm is a cWebMenuItem
-                    Set psCaption to C_$LogOut
+                    Set psCaption to "Cerrar sesión"
 
                     Procedure OnClick
                         Send RequestLogOut of ghoWebSessionManager
@@ -163,7 +180,7 @@ Object oWebApp is a cWebApp
         Object oActionPanel is a cWebPanel
             Set peRegion to prRight
             Set piColumnCount to 1
-            Set piWidth to 120
+            Set piWidth to 160
 
             Object oMainActions is a cWebActionBar
                 Set psGroupName to "MainActions"
@@ -186,7 +203,7 @@ Object oWebApp is a cWebApp
     Use SessionManager.wo
     Use Login.wo
     Use WebResourceManager.wo
-    
+    Use oSelectJugadorPosicion.wo
     Use Dashboard.wo
     Use oSelectEntrenador.wo
     Use oZoomEntrenador.wo
@@ -198,7 +215,9 @@ Object oWebApp is a cWebApp
     Use oZoomEquipo.wo
     Use oSelectLiga.wo
     Use oZoomLiga.wo
+    Use oSubirFiles.wo
     Set phoDefaultView to oDashboard
+
 
 End_Object
 

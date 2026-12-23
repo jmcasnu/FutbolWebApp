@@ -21,6 +21,41 @@ Class cequipoDataDictionary is a DataDictionary
         Set Foreign_Field_Option DD_INDEXFIELD DD_NOPUT to True
         Set Foreign_Field_Option DD_DEFAULT DD_DISPLAYONLY to True
 
+    // Proteccion de la clave primaria
+Set Protect_Key_State to True
+Set Key_Field_State Field equipo.ID to True
+
+// Proteccion de campos tras el alta
+Set Field_Option Field equipo.Nombre DD_COMMIT to True
+
+// Campos obligatorios
+Set Field_Option Field equipo.Nombre DD_REQUIRED to True
+Set ParentNullAllowed liga.File_Number to False
+
     End_Procedure
+
+    // Actualizacion de equipos de la liga anterior
+Procedure Backout
+    Forward Send Backout
+
+    If (liga.Equipos > 0) Begin
+        Move (liga.Equipos - 1) to liga.Equipos
+    End
+    Else Begin
+        Error DFERR_OPERATOR "El contador de equipos de la liga es incorrecto."
+    End
+End_Procedure
+
+// Actualizacion de equipos de la liga de destino
+Procedure Update
+    Forward Send Update
+
+    If (liga.Equipos >= liga.EquiposMax) Begin
+        Error DFERR_OPERATOR "La liga seleccionada ha alcanzado el numero maximo de equipos."
+    End
+    Else Begin
+        Move (liga.Equipos + 1) to liga.Equipos
+    End
+End_Procedure
 
 End_Class

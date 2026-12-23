@@ -1,149 +1,278 @@
-﻿// C:\DataFlex Projects\FutbolWebApp\AppSrc\oZoomJugador.wo
-// Vista de detalle de jugadores
-//
-
-Use cWebView.pkg
+﻿Use cWebView.pkg
 Use cWebPanel.pkg
 Use cWebMenuGroup.pkg
 Use cWebMenuItem.pkg
 Use cWebForm.pkg
 Use cWebButton.pkg
+Use cWebHtmlBox.pkg
+Use cWebGroup.pkg
+Use cWebCombo.pkg
+Use cWebList.pkg
+Use cWebColumn.pkg
 
 Use cligaDataDictionary.dd
 Use cequipoDataDictionary.dd
 Use cjugadorDataDictionary.dd
+Use cposicionDataDictionary.dd
+Use cjugadorposicionDataDictionary.dd
 
 Object oZoomJugador is a cWebView
     Set piColumnCount to 12
-    Set psCaption to "Vista de detalle de jugadores"
+    Set psCaption to "Ficha del jugador"
     Set peWebViewStyle to wvsDrilldown
     Set peViewType to vtZoom
     Set pbShowCaption to False
     Set Verify_Save_Msg to 0
-    Set piMaxWidth to 1024
+    Set peChangedViewExitAction to cveConfirmAbandonChanges
+    Set piMaxWidth to 1100
+    Set psCSSClass to "FootballZoom"
 
     Object oliga_DD is a cligaDataDictionary
-    End_Object 
+    End_Object
 
     Object oequipo_DD is a cequipoDataDictionary
-        Set DDO_Server To oliga_DD
-    End_Object 
+        Set DDO_Server to oliga_DD
+    End_Object
 
     Object ojugador_DD is a cjugadorDataDictionary
-        Set DDO_Server To oequipo_DD
-    End_Object 
+        Set DDO_Server to oequipo_DD
+        Set Cascade_Delete_State to False
+    End_Object
 
-    Set Main_DD To ojugador_DD
-    Set Server  To ojugador_DD
+    Object oposicion_DD is a cposicionDataDictionary
+    End_Object
 
+    Object ojugadorposicion_DD is a cjugadorposicionDataDictionary
+        Set DDO_Server to ojugador_DD
+        Set DDO_Server to oposicion_DD
+        Set Constrain_File to jugador.File_Number
+    End_Object
+
+    Set Main_DD to ojugador_DD
+    Set Server to ojugador_DD
+
+    Register_Object oListaPosicionesJugador
 
     Object oWebMainPanel is a cWebPanel
         Set piColumnCount to 12
         WebSetResponsive piColumnCount rmMobile to 4
 
-        Object ojugadorID is a cWebForm
-            Entry_Item jugador.ID
-            Set piColumnSpan to 2
-            Set piColumnIndex to 0
-            Set peLabelPosition to lpTop
-            Set psLabel to "ID"
-        End_Object 
+        Object oZoomHeader is a cWebHtmlBox
+            Set piColumnSpan to 12
+            WebSetResponsive piColumnSpan rmMobile to 4
+            Set pbShowLabel to False
+            Set psHtml to '<div class="football-view-header"><div><h1>Ficha del jugador</h1><p>Consulta y actualiza los datos del jugador.</p></div><span class="football-icon icon-players"></span></div>'
+        End_Object
 
-        Object ojugadorNombre is a cWebForm
-            Entry_Item jugador.Nombre
-            Set piColumnSpan to 10
-            Set piColumnIndex to 0
-            Set peLabelPosition to lpTop
-            Set psLabel to "Nombre"
-        End_Object 
+        Object oDatosPersonales is a cWebGroup
+            Set psCaption to "Datos personales"
+            Set psCSSClass to "FootballZoomCard"
+            Set piColumnCount to 12
+            Set piColumnSpan to 12
+            WebSetResponsive piColumnCount rmMobile to 4
+            WebSetResponsive piColumnSpan rmMobile to 4
 
-        Object ojugadorApellido is a cWebForm
-            Entry_Item jugador.Apellido
-            Set piColumnSpan to 10
-            Set piColumnIndex to 0
-            Set peLabelPosition to lpTop
-            Set psLabel to "Apellido"
-        End_Object 
+            Object ojugadorNombre is a cWebForm
+                Entry_Item jugador.Nombre
+                Set piColumnSpan to 6
+                Set piColumnIndex to 0
+                WebSetResponsive piColumnSpan rmMobile to 4
+                Set peLabelPosition to lpTop
+                Set psLabel to "Nombre"
+            End_Object
 
-        Object ojugadorNacionalidad is a cWebForm
-            Entry_Item jugador.Nacionalidad
-            Set piColumnSpan to 8
-            Set piColumnIndex to 0
-            Set peLabelPosition to lpTop
-            Set psLabel to "Nacionalidad"
-        End_Object 
+            Object ojugadorApellido is a cWebForm
+                Entry_Item jugador.Apellido
+                Set piColumnSpan to 6
+                Set piColumnIndex to 6
+                WebSetResponsive piColumnSpan rmMobile to 4
+                WebSetResponsive piColumnIndex rmMobile to 0
+                Set peLabelPosition to lpTop
+                Set psLabel to "Apellido"
+            End_Object
 
-        Object oequipoID is a cWebForm
-            Entry_Item equipo.ID
-            Set piColumnSpan to 2
-            Set piColumnIndex to 0
-            Set peLabelPosition to lpTop
-            Set psLabel to "ID del equipo"
-            Set pbPromptButton to True
+            Object ojugadorID is a cWebForm
+                Entry_Item jugador.ID
+                Set piColumnSpan to 3
+                Set piColumnIndex to 0
+                WebSetResponsive piColumnSpan rmMobile to 4
+                Set peLabelPosition to lpTop
+                Set psLabel to "ID"
+                Set peAlign to alignLeft
+            End_Object
 
-WebRegisterPath ntNavigateForward oSelectEquipo
+            Object ojugadorNacionalidad is a cWebCombo
+                Entry_Item jugador.Nacionalidad
+                Set piColumnSpan to 9
+                Set piColumnIndex to 3
+                Set pbAddEmptyItem to True
+                Set psEmptyItemDescription to "Sin especificar"
+                WebSetResponsive piColumnSpan rmMobile to 4
+                WebSetResponsive piColumnIndex rmMobile to 0
+                Set peLabelPosition to lpTop
+                Set psLabel to "Nacionalidad"
+            End_Object
+        End_Object
 
-            Procedure OnPrompt
-                Send NavigatePath
-            End_Procedure
-        End_Object 
-        
-        Object oBtnVerPosiciones is a cWebButton
-    Set piColumnSpan to 4
-    Set piColumnIndex to 0
-    Set psCaption to "Ver posiciones"
+        Object oDatosDeportivos is a cWebGroup
+            Set psCaption to "Datos deportivos"
+            Set psCSSClass to "FootballZoomCard"
+            Set piColumnCount to 12
+            Set piColumnSpan to 12
+            WebSetResponsive piColumnCount rmMobile to 4
+            WebSetResponsive piColumnSpan rmMobile to 4
 
-    WebRegisterPath ntNavigateForward oSelectPosicion
+            Object oequipoID is a cWebForm
+                Entry_Item equipo.ID
+                Set psCSSClass to "FootballZoomTeamID"
+                Set piColumnSpan to 4
+                Set piColumnIndex to 4
+                WebSetResponsive piColumnSpan rmMobile to 2
+                WebSetResponsive piColumnIndex rmMobile to 1
+                Set peLabelPosition to lpTop
+                Set psLabel to "ID del equipo"
+                Set pbPromptButton to True
 
-    Procedure OnClick
-        Send NavigatePath
-    End_Procedure
-End_Object
-    End_Object 
+                WebRegisterPath ntNavigateForward oSelectEquipo
+
+                Procedure OnPrompt
+                    Send NavigatePath
+                End_Procedure
+            End_Object
+
+        End_Object
+
+        Object oPosicionesJugador is a cWebGroup
+            Set psCaption to "Posiciones"
+            Set psCSSClass to "FootballZoomCard FootballPositionCard"
+            Set pbShowCaption to False
+            Set piColumnCount to 12
+            Set piColumnSpan to 12
+            WebSetResponsive piColumnCount rmMobile to 4
+            WebSetResponsive piColumnSpan rmMobile to 4
+
+            Object oTituloPosiciones is a cWebHtmlBox
+                Set piColumnSpan to 8
+                Set piColumnIndex to 0
+                WebSetResponsive piColumnSpan rmMobile to 4
+                Set pbShowLabel to False
+                Set psCSSClass to "FootballPositionTitle"
+                Set psHtml to '<h2 class="football-position-title">Posiciones</h2>'
+            End_Object
+
+            Object oBtnEditarPosiciones is a cWebButton
+                Set Server to ojugador_DD
+                Set piColumnSpan to 4
+                Set piColumnIndex to 8
+                WebSetResponsive piColumnSpan rmMobile to 4
+                WebSetResponsive piColumnIndex rmMobile to 0
+                Set psCaption to "Editar posiciones"
+                Set psCSSClass to "FootballZoomAction FootballPositionEdit"
+                Set pbRender to False
+
+                WebRegisterPath ntNavigateForward oSelectJugadorPosicion
+
+                Procedure OnClick
+                    Boolean bHasRecord bReadOnly
+                    Get HasRecord of ojugador_DD to bHasRecord
+                    Get IsViewReadOnly of oZoomJugador to bReadOnly
+                    If (bHasRecord and not(bReadOnly)) Begin
+                        Send NavigatePath
+                    End
+                End_Procedure
+
+                Procedure OnGetNavigateForwardData tWebNavigateData ByRef NavigateData Handle hoToView
+                    Move False to NavigateData.bReadOnly
+                End_Procedure
+
+                Procedure OnNavigateBack Handle hoCallback tWebNavigateData NavigateData
+                    Forward Send OnNavigateBack hoCallback NavigateData
+                    Send FindFromTop of oListaPosicionesJugador
+                    Send SetActionButtons of oZoomJugador
+                End_Procedure
+            End_Object
+
+            Object oListaPosicionesJugador is a cWebList
+                Set psCSSClass to "FootballPositionList FootballPositionSummary"
+                Set Server to ojugadorposicion_DD
+                Set piColumnSpan to 12
+                WebSetResponsive piColumnSpan rmMobile to 4
+                Set peDbGridType to gtAllData
+                Set pbScroll to False
+                Set pbShowHeader to True
+                Set pbShowSelected to False
+                Set pbAllowDeleteRow to False
+                Set pbServerOnRowClick to False
+                Set psPlaceHolder to "Sin posiciones asignadas"
+
+                Object oNombrePosicion is a cWebColumn
+                    Entry_Item posicion.Nombre
+                    Set psCaption to "Posición"
+                    Set piWidth to 100
+                End_Object
+            End_Object
+        End_Object
+    End_Object
 
     Object oActionGroup is a cWebMenuGroup
 
-        Object oSaveBtn is a cWebMenuItem
-            Set psCSSClass to "WebSaveMenuItem"
-            Set psCaption to "Save"
+    Object oSaveBtn is a cWebMenuItem
+        Set psCSSClass to "WebSaveMenuItem FootballActionSave"
+        Set psCaption to "Guardar"
+        Set psToolTip to "Guardar cambios"
+        Set peActionDisplay to adActionBar
 
-            Procedure OnClick
-                Send Request_Save
-            End_Procedure
+        Procedure OnClick
+            Send Request_Save
+        End_Procedure
+    End_Object
 
-        End_Object 
+    Object oEditBtn is a cWebMenuItem
+        Set psCSSClass to "WebEditMenuItem"
+        Set psCaption to "Editar"
+        Set psToolTip to "Editar registro"
+        Set peActionDisplay to adActionBar
 
-        Object oEditBtn is a cWebMenuItem
-            Set psCSSClass to "WebEditMenuItem"
-            Set psCaption to "Edit"
-            Procedure OnClick
-                Send ChangeEditMode True
-                Send SetActionButtons
-            End_Procedure
+        Procedure OnClick
+            Send ChangeEditMode True
+            Send SetActionButtons
+        End_Procedure
+    End_Object
 
-        End_Object 
+    Object oCancelChangesBtn is a cWebMenuItem
+    Set psCSSClass to "WebIcon_Refresh FootballActionDiscard"
+    Set psCaption to "Descartar cambios"
+    Set psToolTip to "Descartar cambios"
+    Set peActionDisplay to adActionBar
 
-        Object oDeleteBtn is a cWebMenuItem
-            Set psCSSClass to "WebDeleteMenuItem"
-            Set psCaption to "Delete"
-            Set peActionDisplay to adMenu
+    Procedure OnClick
+        tWebNavigateData NavigateData
 
-            Procedure OnClick
-                Send Request_Delete
-            End_Procedure
+        Get GetNavigateData to NavigateData
 
-        End_Object 
+        If (NavigateData.bNewRecord) Begin
+            Send NavigateCancel
+        End
+        Else Begin
+            Send RefreshRecord
+            Send ChangeEditMode False
+            Send SetActionButtons
+        End
+    End_Procedure
+End_Object
 
-        Object oCancelChangesBtn is a cWebMenuItem
-            Set psCSSClass to "WebIcon_Refresh"
-            Set psCaption to "Clear Changes"
-            Set peActionDisplay to adMenu
-            Procedure OnClick
-                Send RefreshRecord
-            End_Procedure
+    Object oDeleteBtn is a cWebMenuItem
+        Set psCSSClass to "WebDeleteMenuItem FootballActionDelete"
+        Set psCaption to "Eliminar"
+        Set psToolTip to "Eliminar registro"
+        Set peActionDisplay to adActionBar
 
-        End_Object 
-    End_Object 
+        Procedure OnClick
+            Send Request_Delete
+        End_Procedure
+    End_Object
+
+End_Object
 
     Procedure SetActionButtons
         tWebNavigateData NavigateData
@@ -154,11 +283,11 @@ End_Object
         Get GetNavigateData to NavigateData
         Get HasRecord of hoDD to bHasRecord
 
-        // let's hide all buttons and then Show the ones we want
         WebSet pbRender of oEditBtn to False
         WebSet pbRender of oSaveBtn to False
         WebSet pbRender of oCancelChangesBtn to False
         WebSet pbRender of oDeleteBtn to False
+        WebSet pbRender of oBtnEditarPosiciones to False
 
         If (NavigateData.bReadOnly) Begin
             WebSet pbRender of oEditBtn to True
@@ -167,15 +296,14 @@ End_Object
             WebSet pbRender of oSaveBtn to True
             WebSet pbRender of oCancelChangesBtn to True
             WebSet pbRender of oDeleteBtn to bHasRecord
+            WebSet pbRender of oBtnEditarPosiciones to bHasRecord
         End
     End_Procedure
 
     Procedure OnViewSaved Handle hoServer Boolean bChanged
-        // Close after save
         Send NavigateClose Self
     End_Procedure
 
-    // this will close the view after a delete
     Procedure OnViewDeleted Handle hoDDO
         Send NavigateClose Self
     End_Procedure
@@ -183,23 +311,19 @@ End_Object
     Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
         Case Begin
             Case (NavigateData.eNavigateType = nfFromMain)
-                // If from main, this is a propbably a main file Select to Zoom.
                 Case Break
 
             Case (NavigateData.eNavigateType = nfFromParent)
-                // If from parent, this is a constrained drill down.
                 Case Break
 
             Case (NavigateData.eNavigateType = nfFromChild)
-                // If from child, this is a probably a parent Zoom from a Zoom.
                 Case Break
 
-            Case Else // must be nfUndefined
+            Case Else
 
         Case End
 
-Send SetActionButtons
-
+        Send SetActionButtons
     End_Procedure
 
-End_Object 
+End_Object
